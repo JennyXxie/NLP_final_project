@@ -108,6 +108,6 @@ probes:
   c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
   mix_seed: 42                         # mixed condition: 400 train / 100 val per source
   extra_mix_seeds: [1, 2, 3, 4, 5]     # variance check: redraw the mixed subsets
-  backend: sklearn                     # sklearn | torch (our LBFGS loop; parity-checked)
+  backend: torch                       # torch = our own L-BFGS training loop (default); sklearn = reference check
   select_on: error                     # val error AUROC for both labels
   se_threshold: sse                    # sse (Kossen et al.) | median (sensitivity row)

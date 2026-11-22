@@ -52,5 +52,5 @@ Gate checks are written to `{ds}_{split}.check.json`: unbatched re-extraction of
   `selected.json`, `FROZEN.json`, then `outputs/probe_scores.jsonl` with rows `id, test_set, method, score, error`
   for the stage-5 scores table. `method = probe|{label}|{trainset}|{position}|{subset}`. A probe writes no row where its
   position is missing, so intersect ids before a paired comparison.
-* **Own training loop:** `TorchLogReg` (L2, full-batch LBFGS, same objective as sklearn `class_weight="balanced"`).
+* **Own training loop:** `TorchLogReg` (L2, full-batch LBFGS, same objective as sklearn `class_weight="balanced"`) is the default backend; sklearn is the reference.
   `--parity` checks it against sklearn on one real cell (target |ΔAUROC| < 0.005).

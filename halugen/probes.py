@@ -157,7 +157,7 @@ class Probe:
     n_val: int
     train_pos_rate: float
     train_ids: list = field(repr=False, default_factory=list)
-    backend: str = "sklearn"
+    backend: str = "torch"
     select_on: str = "error"
 
     def score(self, H_pos: np.ndarray) -> np.ndarray:
@@ -230,7 +230,7 @@ def stack(store: HiddenStore, split: str, position: str, pairs: list[tuple[str, 
 
 # --------------------------------------------------------------------------- one cell
 def fit_cell(label, trainset, position, subset, tr_pairs, va_pairs, store, layers, *, c_grid=C_GRID,
-             backend="sklearn", select_on="error", se_method="sse", log_rows=None, log=print) -> Probe:
+             backend="torch", select_on="error", se_method="sse", log_rows=None, log=print) -> Probe:
     req_span = subset == "matched"
     if position == "last_answer_token" and not req_span:
         raise ValueError("last_answer_token only exists on the span-available subset")
@@ -279,7 +279,7 @@ def fit_cell(label, trainset, position, subset, tr_pairs, va_pairs, store, layer
 
 # --------------------------------------------------------------------------- grid
 def train_all(labels_dir: Path, hidden_dir: Path, out_dir: Path, *, trainsets=TRAIN_SOURCES + ("mixed",),
-              cells=DEFAULT_POSITIONS, label_kinds=LABELS, backend="sklearn", select_on="error",
+              cells=DEFAULT_POSITIONS, label_kinds=LABELS, backend="torch", select_on="error",
               se_method="sse", mix_seed=42, extra_mix_seeds=(), c_grid=C_GRID, log=print) -> list[Probe]:
     labels_dir, out_dir = Path(labels_dir), Path(out_dir)
     if (out_dir / "FROZEN.json").exists():
