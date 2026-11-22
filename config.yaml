@@ -14,6 +14,9 @@ paths:
   splits_dir: data/splits
   generations_dir: outputs/generations        # final {dataset}_{split}.jsonl
   partial_dir: outputs/generations/_partial   # per-phase resumable files
+  labels_dir: outputs/labels                  # stage 2 (Seongjun): {dataset}_{split}.jsonl
+  hidden_dir: outputs/hidden                  # stage 3 (Jenny): {dataset}_{split}.npz
+  probes_dir: outputs/probes                  # stage 4 (Jenny): probe_*.pkl, selection_log.csv, FROZEN.json
 
 # task: factual -> few-shot short-answer prompt; math -> step-by-step prompt
 # role: train_source -> split into train/val; test_set -> held-out test split
@@ -92,3 +95,19 @@ generation:
     max_model_len: 1024    # longest sequence: ~250-token GSM8K prompt + 384 new tokens
     enforce_eager: false   # CUDA graphs on (faster)
     batch_questions: 32    # questions submitted per vLLM call (= resume granularity)
+
+# Stage 3: hidden states. Index l of hidden_states = output of block l (0 = embeddings,
+# 32 = last block AFTER the final norm). Every 2nd layer -> 17 layers.
+hidden_states:
+  layers: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
+  batch_size: {factual: 16, math: 4}   # T4: QA sequences ~200 tokens, GSM8K ~600
+  shard_size: 256                      # records per shard file (a disconnect loses at most one shard)
+
+# Stage 4: probes
+probes:
+  c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  mix_seed: 42                         # mixed condition: 400 train / 100 val per source
+  extra_mix_seeds: [1, 2, 3, 4, 5]     # variance check: redraw the mixed subsets
+  backend: sklearn                     # sklearn | torch (our LBFGS loop; parity-checked)
+  select_on: error                     # val error AUROC for both labels
+  se_threshold: sse                    # sse (Kossen et al.) | median (sensitivity row)
