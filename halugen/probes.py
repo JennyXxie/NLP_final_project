@@ -34,6 +34,20 @@ DEFAULT_POSITIONS = (("final_token", "matched"), ("last_answer_token", "matched"
                      ("final_token", "all"), ("end_of_question", "matched"))
 
 
+# --------------------------------------------------------------------------- file names
+# Natalie's repo names datasets nq_open / web_questions; the team SCHEMA v1.0 (and Seongjun's
+# export_labels) uses nq / webq. Accept either spelling on disk.
+ALIASES = {"nq_open": "nq", "web_questions": "webq", "nq": "nq_open", "webq": "web_questions"}
+
+
+def find_file(d: Path, ds: str, split: str, ext: str) -> Path:
+    d = Path(d)
+    for name in (ds, ALIASES.get(ds)):
+        if name and (d / f"{name}_{split}{ext}").exists():
+            return d / f"{name}_{split}{ext}"
+    return d / f"{ds}_{split}{ext}"
+
+
 # --------------------------------------------------------------------------- labels
 def usable(r: dict, require_span: bool) -> bool:
     """The ONE null-handling rule. Both labels must exist so correctness and SE cells
@@ -162,7 +176,7 @@ class HiddenStore:
     def _npz(self, ds, split):
         k = (ds, split)
         if k not in self._z:
-            self._z[k] = np.load(self.dir / f"{ds}_{split}.npz", allow_pickle=False)
+            self._z[k] = np.load(find_file(self.dir, ds, split, ".npz"), allow_pickle=False)
         return self._z[k]
 
     def layers(self, ds, split) -> list[int]:
@@ -270,8 +284,13 @@ def train_all(labels_dir: Path, hidden_dir: Path, out_dir: Path, *, trainsets=TR
     labels_dir, out_dir = Path(labels_dir), Path(out_dir)
     if (out_dir / "FROZEN.json").exists():
         raise RuntimeError(f"{out_dir} is frozen; train into a new directory instead of overwriting")
-    labels = {(ds, sp): load_labels(labels_dir / f"{ds}_{sp}.jsonl") for ds in TRAIN_SOURCES for sp in ("train", "val")
-              if (labels_dir / f"{ds}_{sp}.jsonl").exists()}
+    labels = {(ds, sp): load_labels(find_file(labels_dir, ds, sp, ".jsonl")) for ds in TRAIN_SOURCES
+              for sp in ("train", "val") if find_file(labels_dir, ds, sp, ".jsonl").exists()}
+    missing = [(ds, sp) for ds in TRAIN_SOURCES for sp in ("train", "val") if (ds, sp) not in labels]
+    needed = {t for t in trainsets if t in TRAIN_SOURCES} | (set(TRAIN_SOURCES) if any(
+        t.startswith("mixed") for t in trainsets) else set())
+    if any(ds in needed for ds, _ in missing):
+        raise FileNotFoundError(f"missing label files for {missing} in {labels_dir}")
     store = HiddenStore(hidden_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     rows, probes = [], []
@@ -338,8 +357,8 @@ def score_frozen(out_dir: Path, labels_dir: Path, hidden_dir: Path, test_sets: l
     store = HiddenStore(hidden_dir)
     rows = []
     for ds, split in test_sets:
-        recs = {r["id"]: r for r in load_labels(Path(labels_dir) / f"{ds}_{split}.jsonl")}
-        z = np.load(Path(hidden_dir) / f"{ds}_{split}.npz", allow_pickle=False)
+        recs = {r["id"]: r for r in load_labels(find_file(labels_dir, ds, split, ".jsonl"))}
+        z = np.load(find_file(hidden_dir, ds, split, ".npz"), allow_pickle=False)
         ids = z["ids"].tolist()
         test_set = ds if split == "test" else f"{ds}_{split}"
         for p in probes:

@@ -15,7 +15,7 @@ paths:
   generations_dir: outputs/generations        # final {dataset}_{split}.jsonl
   partial_dir: outputs/generations/_partial   # per-phase resumable files
   labels_dir: outputs/labels                  # stage 2 (Seongjun): {dataset}_{split}.jsonl
-  hidden_dir: outputs/hidden                  # stage 3 (Jenny): {dataset}_{split}.npz
+  hidden_dir: outputs/hidden_states                 # stage 3 (Jenny): {dataset}_{split}.npz
   probes_dir: outputs/probes                  # stage 4 (Jenny): probe_*.pkl, selection_log.csv, FROZEN.json
 
 # task: factual -> few-shot short-answer prompt; math -> step-by-step prompt

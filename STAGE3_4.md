@@ -22,7 +22,7 @@ Attention is causal, so no other hidden state changes, and `final_token` is the 
 that predicts `</s>`). **No regeneration is needed.** Stage 2 spans already index `greedy_token_ids` and never
 cover the EOS, and stage 3 asserts both.
 
-## What stage 3 writes: `outputs/hidden/{ds}_{split}.npz`
+## What stage 3 writes: `outputs/hidden_states/{ds}_{split}.npz`
 
 | key | shape | meaning |
 |---|---|---|

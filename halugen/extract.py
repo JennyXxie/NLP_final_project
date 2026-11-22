@@ -3,7 +3,7 @@
 One teacher-forced forward pass over `prompt_token_ids + greedy_token_ids` per record,
 right-padded batches, no re-tokenization. Output per (dataset, split):
 
-    outputs/hidden/{dataset}_{split}.npz
+    outputs/hidden_states/{dataset}_{split}.npz
         ids                    [N] str     record ids, in generation-file order
         layers                 [L] int     hidden_states indices kept (0 = embeddings,
                                            l = output of block l, last one includes the final norm)

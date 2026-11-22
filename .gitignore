@@ -6,5 +6,5 @@ __pycache__/
 # final outputs/generations/*.jsonl ARE committed (teammates need them); per-phase scratch files are not
 outputs/generations/_partial/
 # hidden states are ~3 GB: keep them in Drive, not git
-outputs/hidden/
+outputs/hidden_states/
 outputs/probes/*.pkl

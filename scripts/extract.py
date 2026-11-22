@@ -6,7 +6,7 @@
 
 Reads  outputs/generations/{dataset}_{split}.jsonl   (Natalie, stage 1)
        outputs/labels/{dataset}_{split}.jsonl        (Seongjun, stage 2; optional, gives answer_span)
-Writes outputs/hidden/{dataset}_{split}.npz (+ .summary.json, + .check.json with --check)
+Writes outputs/hidden_states/{dataset}_{split}.npz (+ .summary.json, + .check.json with --check)
 
 Without a labels file, last_answer_token rows are all zero (valid=False). When labels arrive,
 re-run with --overwrite: the stored spans no longer match and resuming is refused on purpose.
@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from halugen import extract as X  # noqa: E402
 from halugen.config import all_dataset_splits, load_config  # noqa: E402
 from halugen.io import read_jsonl  # noqa: E402
+from halugen.probes import find_file  # noqa: E402
 
 
 def main():
@@ -50,7 +51,7 @@ def main():
         if not gens:
             print(f"[extract] {ds}/{split}: no generations yet, skipping")
             continue
-        lpath = cfg["paths"]["labels_dir"] / f"{ds}_{split}.jsonl"
+        lpath = find_file(cfg["paths"]["labels_dir"], ds, split, ".jsonl")   # nq_open or nq, etc.
         labels = {r["id"]: r for r in read_jsonl(lpath)} if lpath.exists() else None
         if labels is None:
             print(f"[extract] {ds}/{split}: no labels file -> last_answer_token will be all zero")
