@@ -270,8 +270,15 @@ class VllmBatchBackend:
         from vllm import SamplingParams
         llm = self._engine()
         tok = llm.get_tokenizer()
-        ids = [tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, tokenize=True)
-               for p in prompts]
+        ids = []
+        for p in prompts:
+            enc = tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, tokenize=True)
+            # Recent transformers return a BatchEncoding (dict-like) instead of a list of ids.
+            if hasattr(enc, "keys"):
+                enc = enc["input_ids"]
+            if enc and isinstance(enc[0], list):
+                enc = enc[0]
+            ids.append([int(t) for t in enc])
         params = SamplingParams(temperature=0.0, max_tokens=max_tokens, skip_special_tokens=True)
         outs = llm.generate([{"prompt_token_ids": x} for x in ids], params, use_tqdm=True)
         return [o.outputs[0].text.strip() for o in outs]
