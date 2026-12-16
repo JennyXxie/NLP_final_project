@@ -18,7 +18,8 @@ class VllmSampler:
         self.llm = LLM(model=cfg["model"]["name"], revision=cfg["model"]["revision"],
                        tokenizer_revision=cfg["model"]["revision"], dtype=cfg["model"]["dtype"],
                        seed=cfg["seed"], gpu_memory_utilization=v["gpu_memory_utilization"],
-                       max_model_len=v["max_model_len"], enforce_eager=v["enforce_eager"])
+                       max_model_len=v["max_model_len"], enforce_eager=v["enforce_eager"],
+                       tensor_parallel_size=v.get("tensor_parallel_size", 1))  # 2 on Kaggle's 2x T4
 
     def sample(self, prompt_ids_list: list[list[int]], max_new_tokens: int, seeds: list[int]) -> list[list[dict]]:
         from vllm import SamplingParams

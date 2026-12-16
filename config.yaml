@@ -75,7 +75,7 @@ fewshot:
     - nq_open-validation-3135   # "who is directly elected according to the constitution" - ambiguous
 
 generation:
-  max_new_tokens: {factual: 48, math: 384}
+  max_new_tokens: {factual: 256, math: 1024}   # raised from 48 / 384 after milestone feedback (48 truncated ~8% of pilot answers)
   greedy:
     backend: hf            # always HF transformers, batch size 1 (no padding effects)
   sampling:
@@ -89,6 +89,6 @@ generation:
     # Tuned for an L4 (24 GB) / A100. On a 16 GB T4, use 0.95 and enforce_eager: true.
     # These only affect speed and memory, not what is generated.
     gpu_memory_utilization: 0.90
-    max_model_len: 1024    # longest sequence: ~250-token GSM8K prompt + 384 new tokens
+    max_model_len: 2048    # longest sequence: ~250-token GSM8K prompt + 1,024 new tokens
     enforce_eager: false   # CUDA graphs on (faster)
     batch_questions: 32    # questions submitted per vLLM call (= resume granularity)

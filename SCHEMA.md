@@ -36,7 +36,7 @@ questions that have both greedy and sampled outputs.
 | `dtype` | `float16` |
 | `task` | `factual` (few-shot short-answer prompt) or `math` (step-by-step prompt) |
 | `prompt_fingerprint` | hash of all templates and few-shot examples in `prompts.py`; records with equal fingerprints used identical prompts |
-| `max_new_tokens` | 48 (factual) or 384 (math) |
+| `max_new_tokens` | 256 (factual) or 1,024 (math); 48 / 384 before the milestone |
 | `stop` | `"eos"`: generation stops only at `</s>` or `max_new_tokens` |
 | `greedy` | `{do_sample: false, backend: "hf", torch, transformers, gpu}` |
 | `sampling` | `{do_sample: true, n, temperature, top_p, top_k (null = disabled), seed, backend: "vllm" or "hf", library versions}`. `seed` is this question's own sampling seed, derived from (42, id). |
