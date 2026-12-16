@@ -14,8 +14,7 @@ def _all_items(cfg):
 def test_split_sizes(cfg):
     for (d, s), items in _all_items(cfg).items():
         role = cfg["datasets"][d]["role"]
-        expected = (cfg["splits"]["test_set"]["n_test"] if role == "test_set"
-                    else cfg["splits"]["train_source"]["n_train" if s == "train" else "n_val"])
+        expected = cfg["splits"]["test_set" if role == "test_set" else "train_source"][f"n_{s}"]
         assert len(items) == expected, (d, s)
 
 

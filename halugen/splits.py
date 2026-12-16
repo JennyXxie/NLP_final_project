@@ -7,7 +7,7 @@ Procedure (all deterministic given config.seed and pinned dataset revisions):
 3. Shuffle each deduplicated pool with random.Random(f"{seed}:{dataset}").
 4. Training sources: the first question in shuffled order that is short enough
    becomes that source's few-shot example (removed from all splits). The next
-   n_train go to train and the following n_val to val.
+   n_train go to train, the following n_val to val, the following n_test to test (in-domain).
    Test sets: the first n_test go to test.
 """
 from __future__ import annotations
@@ -84,10 +84,11 @@ def make_splits(cfg: dict) -> dict:
             fewshot.extend(chosen)
             chosen_ids = {x["id"] for x in chosen}
             rest = [x for x in order if x["id"] not in chosen_ids]
-            n_tr, n_va = sp["train_source"]["n_train"], sp["train_source"]["n_val"]
-            assert len(rest) >= n_tr + n_va, f"{name}: pool too small ({len(rest)})"
+            n_tr, n_va, n_te = (sp["train_source"][k] for k in ("n_train", "n_val", "n_test"))
+            assert len(rest) >= n_tr + n_va + n_te, f"{name}: pool too small ({len(rest)})"
             splits[(name, "train")] = rest[:n_tr]
             splits[(name, "val")] = rest[n_tr:n_tr + n_va]
+            splits[(name, "test")] = rest[n_tr + n_va:n_tr + n_va + n_te]
         else:
             n = sp["test_set"]["n_test"]
             assert len(order) >= n, f"{name}: pool too small ({len(order)})"
@@ -99,17 +100,35 @@ def _public(item: dict) -> dict:
     return {"id": item["id"], "question": item["question"], "gold_answers": item["gold_answers"]}
 
 
+def add_missing_splits(cfg: dict, result: dict) -> list[str]:
+    """Write only split files that do not exist yet. Fails if any existing file would change."""
+    for (name, split), items in result["splits"].items():
+        path = cfg["paths"]["splits_dir"] / f"{name}_{split}.json"
+        if path.exists() and load_split(cfg, name, split) != [_public(x) for x in items]:
+            raise RuntimeError(f"{path} differs from a rebuild; nothing written")
+    if [x["id"] for x in load_fewshot(cfg)] != [x["id"] for x in result["fewshot"]]:
+        raise RuntimeError("few-shot examples differ from a rebuild; nothing written")
+    new = {k: v for k, v in result["splits"].items()
+           if not (cfg["paths"]["splits_dir"] / f"{k[0]}_{k[1]}.json").exists()}
+    for (name, split), items in new.items():
+        _write_split(cfg, name, split, items)
+    return [f"{n}_{s}" for n, s in new]
+
+
+def _write_split(cfg: dict, name: str, split: str, items: list[dict]) -> None:
+    spec = cfg["datasets"][name]
+    _dump(cfg["paths"]["splits_dir"] / f"{name}_{split}.json", {
+        "dataset": name, "split": split, "n": len(items), "seed": cfg["seed"],
+        "source": {k: spec[k] for k in ("hf_id", "hf_config", "hf_split", "revision")},
+        "items": [_public(x) for x in items],
+    })
+
+
 def write_splits(cfg: dict, result: dict) -> None:
     out_dir: Path = cfg["paths"]["splits_dir"]
     out_dir.mkdir(parents=True, exist_ok=True)
     for (name, split), items in result["splits"].items():
-        spec = cfg["datasets"][name]
-        payload = {
-            "dataset": name, "split": split, "n": len(items), "seed": cfg["seed"],
-            "source": {k: spec[k] for k in ("hf_id", "hf_config", "hf_split", "revision")},
-            "items": [_public(x) for x in items],
-        }
-        _dump(out_dir / f"{name}_{split}.json", payload)
+        _write_split(cfg, name, split, items)
     _dump(out_dir / "fewshot.json",
           [{"id": x["id"], "dataset": x["dataset"], "question": x["question"], "answer": x["fewshot_answer"]}
            for x in result["fewshot"]])

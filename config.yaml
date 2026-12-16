@@ -55,7 +55,7 @@ datasets:
     role: test_set
 
 splits:
-  train_source: {n_train: 1200, n_val: 300}
+  train_source: {n_train: 1200, n_val: 300, n_test: 300}   # test = in-domain test (added Dec 2026)
   test_set: {n_test: 500}
   # When a (normalized) question appears in several datasets, the earliest
   # dataset in this list keeps it. Held-out test sets come first so nothing
