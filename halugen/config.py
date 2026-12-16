@@ -30,7 +30,7 @@ def _validate(cfg: dict) -> None:
 
 
 def splits_for(cfg: dict, dataset: str) -> list[str]:
-    return ["train", "val"] if cfg["datasets"][dataset]["role"] == "train_source" else ["test"]
+    return ["train", "val", "test"] if cfg["datasets"][dataset]["role"] == "train_source" else ["test"]
 
 
 def all_dataset_splits(cfg: dict) -> list[tuple[str, str]]:
