@@ -105,7 +105,7 @@ hidden_states:
 
 # Stage 4: probes
 probes:
-  c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]   # bug check 4: 1e-4 .. 1e2
   mix_seed: 42                         # mixed condition: 400 train / 100 val per source
   extra_mix_seeds: [1, 2, 3, 4, 5]     # variance check: redraw the mixed subsets
   backend: torch                       # torch = our own L-BFGS training loop (default); sklearn = reference check

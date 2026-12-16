@@ -29,7 +29,7 @@ from sklearn.metrics import roc_auc_score
 
 TRAIN_SOURCES = ("triviaqa", "nq_open", "web_questions")
 LABELS = ("correct", "se")
-C_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0)
+C_GRID = (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 1e1, 1e2)
 DEFAULT_POSITIONS = (("final_token", "matched"), ("last_answer_token", "matched"),
                      ("final_token", "all"), ("end_of_question", "matched"))
 
