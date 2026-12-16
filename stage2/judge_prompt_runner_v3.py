@@ -233,6 +233,90 @@ class LocalMistralBackend:
         return self.tokenizer.decode(generated[0, ids.shape[-1]:], skip_special_tokens=True).strip()
 
 
+class VllmBatchBackend:
+    """Greedy Mistral through vLLM, batched without changing the per-prompt judge logic.
+
+    Used through run_batched(): in "collect" mode a prompt that is not cached is recorded and a
+    placeholder is returned (prompts built from a placeholder are not recorded); flush() then
+    answers every recorded prompt in one vLLM call. Repeating until nothing is missing resolves
+    the extraction -> retry -> correctness chain, and a final pass in "final" mode writes outputs.
+    Answers are cached in a JSONL file, so an interrupted run resumes without recomputing.
+    Unlike the "local" backend this runs the model in float16, not 4-bit.
+    """
+    PENDING = "\x00PENDING\x00"
+
+    def __init__(self, model: str, cache_path: Path, tensor_parallel_size: int = 1,
+                 gpu_memory_utilization: float = 0.90, max_model_len: int = 4096,
+                 enforce_eager: bool = True, llm=None):
+        self.model, self.cache_path = model, Path(cache_path)
+        self.engine_kw = dict(tensor_parallel_size=tensor_parallel_size, gpu_memory_utilization=gpu_memory_utilization,
+                              max_model_len=max_model_len, enforce_eager=enforce_eager)
+        self.llm = llm  # tests pass a fake; otherwise loaded on first flush
+        self.cache: dict[tuple[str, int], str] = {}
+        if self.cache_path.exists():
+            for line in self.cache_path.open(encoding="utf-8"):
+                if line.strip():
+                    r = json.loads(line)
+                    self.cache[(r["prompt"], r["max_tokens"])] = r["output"]
+        self.mode, self.missing = "final", set()
+
+    def _engine(self):
+        if self.llm is None:
+            from vllm import LLM
+            self.llm = LLM(model=self.model, dtype="float16", seed=0, **self.engine_kw)
+        return self.llm
+
+    def _generate(self, prompts: list[str], max_tokens: int) -> list[str]:
+        from vllm import SamplingParams
+        llm = self._engine()
+        tok = llm.get_tokenizer()
+        ids = [tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True, tokenize=True)
+               for p in prompts]
+        params = SamplingParams(temperature=0.0, max_tokens=max_tokens, skip_special_tokens=True)
+        outs = llm.generate([{"prompt_token_ids": x} for x in ids], params, use_tqdm=True)
+        return [o.outputs[0].text.strip() for o in outs]
+
+    def flush(self) -> int:
+        todo = sorted(self.missing)
+        self.missing = set()
+        self.cache_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.cache_path.open("a", encoding="utf-8") as fh:
+            for mt in sorted({m for _, m in todo}):
+                group = [p for p, m in todo if m == mt]
+                for p, out in zip(group, self._generate(group, mt)):
+                    self.cache[(p, mt)] = out
+                    fh.write(json.dumps({"prompt": p, "max_tokens": mt, "output": out}, ensure_ascii=False) + "\n")
+        return len(todo)
+
+    def __call__(self, prompt: str, max_tokens: int) -> str:
+        key = (prompt, max_tokens)
+        if key in self.cache:
+            return self.cache[key]
+        if self.mode == "collect":
+            if self.PENDING not in prompt:
+                self.missing.add(key)
+            return self.PENDING
+        self.missing.add(key)  # final mode: answer a straggler directly
+        self.flush()
+        return self.cache[key]
+
+
+def run_batched(run: Callable[[bool], Any], backend: "VllmBatchBackend", max_rounds: int = 6) -> Any:
+    """run(dry) must do the full job; dry=True must write only to throwaway paths."""
+    import contextlib, io
+    for rnd in range(1, max_rounds + 1):
+        backend.mode = "collect"
+        with contextlib.redirect_stdout(io.StringIO()):
+            run(True)
+        n = len(backend.missing)
+        print(f"[vllm] round {rnd}: {n} new prompts", flush=True)
+        if not n:
+            break
+        backend.flush()
+    backend.mode = "final"
+    return run(False)
+
+
 def process(generated: Path, outdir: Path, backend: Callable[[str, int], str],
             model: str, backend_name: str, extraction_template: str = EXTRACTION_TEMPLATE,
             correctness_template: str = CORRECTNESS_TEMPLATE, limit: int | None = None,
@@ -354,7 +438,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generated", required=True, help="Natalie's stage-1 generations JSONL")
     parser.add_argument("--outdir", default="outputs/work/prompt_outputs")
-    parser.add_argument("--backend", choices=["openai", "local"], default="openai")
+    parser.add_argument("--backend", choices=["openai", "local", "vllm"], default="openai")
+    parser.add_argument("--tensor-parallel-size", type=int, default=1, help="vllm backend: 2 on Kaggle's 2x T4")
     parser.add_argument("--model", default=None)
     parser.add_argument("--limit", type=int, default=5,
                         help="First N rows; default 5 for safe pilot. For all rows use --limit 0.")
@@ -365,10 +450,24 @@ def main():
     et = args.extraction_prompt.read_text(encoding="utf-8") if args.extraction_prompt else EXTRACTION_TEMPLATE
     ct = args.correctness_prompt.read_text(encoding="utf-8") if args.correctness_prompt else CORRECTNESS_TEMPLATE
     model = args.model or ("gpt-4.1-mini" if args.backend == "openai" else "mistralai/Mistral-7B-Instruct-v0.2")
-    backend = OpenAIResponsesBackend(model) if args.backend == "openai" else LocalMistralBackend(model)
-    result = process(Path(args.generated), Path(args.outdir), backend, model, args.backend,
-                     extraction_template=et, correctness_template=ct,
-                     limit=(None if args.limit == 0 else args.limit), resume=args.resume)
+    limit = None if args.limit == 0 else args.limit
+    if args.backend == "vllm":
+        import tempfile
+        stem = Path(args.generated).stem
+        backend = VllmBatchBackend(model, Path(args.outdir) / f"{stem}_vllm_cache.jsonl",
+                                   tensor_parallel_size=args.tensor_parallel_size)
+        def run(dry):
+            if dry:
+                with tempfile.TemporaryDirectory() as tmp:
+                    return process(Path(args.generated), Path(tmp), backend, model, "vllm",
+                                   extraction_template=et, correctness_template=ct, limit=limit)
+            return process(Path(args.generated), Path(args.outdir), backend, model, "vllm",
+                           extraction_template=et, correctness_template=ct, limit=limit, resume=args.resume)
+        result = run_batched(run, backend)
+    else:
+        backend = OpenAIResponsesBackend(model) if args.backend == "openai" else LocalMistralBackend(model)
+        result = process(Path(args.generated), Path(args.outdir), backend, model, args.backend,
+                         extraction_template=et, correctness_template=ct, limit=limit, resume=args.resume)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

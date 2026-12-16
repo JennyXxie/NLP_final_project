@@ -108,7 +108,7 @@ def extract_all(args):
         raise ValueError('No rows')
 
     runner = load_runner(args.runner)
-    model = None
+    model = getattr(args, 'backend_obj', None)  # vllm batch backend, set in main()
     cache = {}
     processed = len(already)
     out = Path(args.out)
@@ -332,6 +332,8 @@ def main():
     p.add_argument('--resume', action='store_true')
     p.add_argument('--limit', type=int, default=0, help='Number of first questions to process; 0=all')
     p.add_argument('--train-only', action='store_true')
+    p.add_argument('--backend', choices=['local', 'vllm'], default='local')
+    p.add_argument('--tensor-parallel-size', type=int, default=1)
     p = sub.add_parser('cluster', help='Group extracted answers by mutual entailment')
     p.add_argument('--input', default='/content/sample_answers_v2.jsonl')
     p.add_argument('--out', default='/content/semantic_entropy_v2.jsonl')
@@ -342,7 +344,20 @@ def main():
     p.add_argument('--labels', default='/content/outputs/labels_pilot/triviaqa_train_pilot50.jsonl')
     p.add_argument('--outdir', default='/content/outputs/labels_pilot/v2')
     args = parser.parse_args()
-    if args.cmd == 'extract':
+    if args.cmd == 'extract' and args.backend == 'vllm':
+        import copy, tempfile
+        runner = load_runner(args.runner)
+        backend = runner.VllmBatchBackend(args.model, Path(args.out).with_suffix('.vllm_cache.jsonl'),
+                                          tensor_parallel_size=args.tensor_parallel_size)
+        def run(dry):
+            a = copy.copy(args); a.backend_obj = backend
+            if dry:
+                with tempfile.TemporaryDirectory() as tmp:
+                    a.out, a.resume = str(Path(tmp) / 'dry.jsonl'), False
+                    return extract_all(a)
+            return extract_all(a)
+        runner.run_batched(run, backend)
+    elif args.cmd == 'extract':
         extract_all(args)
     elif args.cmd == 'cluster':
         cluster_all(args)
