@@ -61,3 +61,17 @@ def test_nested_cv_is_near_chance_on_noise():
     H, y = rng.normal(size=(60, 4, 30)), np.array([0, 1, 0] * 20)
     r = DG.nested_probe_auroc(H, y, DG.folds(y), [0, 1, 2, 3], c_grid=(1e-2, 1.0, 1e2))
     assert 0.25 < r["auroc"] < 0.75 and len(r["picks"]) == 5
+
+
+def test_shuffled_control_near_half():
+    import numpy as np
+    from halugen import diagnostics as DG
+    rng = np.random.default_rng(0)
+    n, d = 400, 20
+    y = (rng.random(n) < 0.4).astype(int)
+    X = rng.normal(size=(n, d)) + 1.5 * y[:, None] * (np.arange(d) < 3)   # real signal in 3 dims
+    splits = DG.folds(y, n_val=100)
+    real, _ = DG.pooled(X, y, splits, 1.0)
+    ctrl = DG.shuffled_control(X, y, splits, 1.0, repeats=5)
+    assert real > 0.9
+    assert abs(ctrl["val_auroc_mean"] - 0.5) < 0.12 and ctrl["ok"]

@@ -34,13 +34,14 @@ def main():
     ap.add_argument("--overwrite", action="store_true", help="delete existing shards for these files first")
     ap.add_argument("--check", action="store_true", help="only run the stage-3 gate checks on existing files")
     ap.add_argument("--batch-size", type=int)
+    ap.add_argument("--device", help="device_map for the model: default cuda; 'auto' splits it over all GPUs (Kaggle 2x T4)")
     args = ap.parse_args()
 
     cfg = load_config(args.config)
     from halugen import hf_backend as hf
     from halugen.chat import load_tokenizer
     tok = load_tokenizer(cfg)
-    model = hf.load_model(cfg)
+    model = hf.load_model(cfg, device=args.device)
     layers = cfg["hidden_states"]["layers"]
     out_dir = cfg["paths"]["hidden_dir"]
 

@@ -82,7 +82,7 @@ def forward_batch(model, items: list[Item], layers: list[int], pad_id: int):
         out = model(input_ids=x.to(dev), attention_mask=m.to(dev), output_hidden_states=True, use_cache=False)
         hs = out.hidden_states
         assert len(hs) > max(layers), f"model has {len(hs)} hidden_states, asked for layer {max(layers)}"
-        H = torch.stack([hs[l] for l in layers], 1)                  # [B, L, T, D]
+        H = torch.stack([hs[l].to(dev) for l in layers], 1)          # [B, L, T, D]; .to: layers may sit on 2 GPUs
         res = {k: np.zeros((len(items), len(layers), H.shape[-1]), np.float16) for k in POSITIONS}
         diffs = np.full(len(items), np.nan, np.float32)
         for i, it in enumerate(items):

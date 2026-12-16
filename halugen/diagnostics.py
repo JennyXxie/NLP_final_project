@@ -116,6 +116,26 @@ def learning_curve(X, y, splits, C, sizes, repeats=5, seed=0, backend="sklearn")
     return out
 
 
+def shuffled_control(X, y, splits, C, repeats=10, seed=0, backend="sklearn"):
+    """Control: refit with the TRAIN labels randomly permuted (val labels untouched).
+    Held-out AUROC should be ~0.5; a clearly higher value means leakage or a bug."""
+    rng = np.random.default_rng(seed)
+    aucs = []
+    for _ in range(repeats):
+        s_all, idx_all = [], []
+        for tr, va in splits:
+            y_perm = y.copy()
+            y_perm[tr] = rng.permutation(y[tr])
+            _, b = fit_scores(X[tr], y_perm[tr], X[va], C, backend)
+            s_all.append(b)
+            idx_all.append(va)
+        idx = np.concatenate(idx_all)
+        aucs.append(safe_auc(y[idx], np.concatenate(s_all)))
+    return {"C": C, "repeats": repeats, "val_auroc_mean": float(np.mean(aucs)),
+            "val_auroc_std": float(np.std(aucs)), "val_aurocs": [float(a) for a in aucs],
+            "ok": bool(abs(np.mean(aucs) - 0.5) < 0.1)}
+
+
 def _strat_subsample(idx, y, n, rng):
     idx = np.asarray(idx)
     pos, neg = idx[y[idx] == 1], idx[y[idx] == 0]

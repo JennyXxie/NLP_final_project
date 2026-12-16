@@ -5,7 +5,7 @@ used to decode positions). Reads train (+ val if present); never reads a test sp
     python scripts/probe_diagnostics.py --dataset triviaqa --position last_answer_token
 
 Writes outputs/diagnostics/{dataset}_{position}/: report.json, layer_c_sweep.csv,
-learning_curve.csv, and three figures (c_sweep.png, layer_sweep.png, learning_curve.png).
+learning_curve.csv, a shuffled-label control, and three figures (c_sweep.png, layer_sweep.png, learning_curve.png).
 """
 import argparse
 import json
@@ -135,6 +135,7 @@ def main():
     lc = DG.learning_curve(X, y, splits, C, sizes, backend=args.backend)
     rep["learning_curve"] = lc
     rep["overfit_tiny"] = DG.overfit_tiny(X, y, backend=args.backend)
+    rep["shuffled_control"] = DG.shuffled_control(X, y, splits, C, backend=args.backend)
     F = np.stack([DG.logit_features(g, eos) for g in gens])
     rep["probe_vs_logits"] = DG.baselines_and_stacking(X, y, F, splits, C, backend=args.backend)
     if not n_val:                                         # pilot: the honest probe number
@@ -164,6 +165,8 @@ def main():
     for r in lc:
         print(f"     n={r['n_train']:<5d} train {r['train_auroc_mean']:.3f}   held-out {r['val_auroc_mean']:.3f} ± {r['val_auroc_std']:.3f}")
     print("  overfit tiny set:", s["overfit_tiny"])
+    sc = s["shuffled_control"]
+    print(f"  shuffled-label control: held-out {sc['val_auroc_mean']:.3f} ± {sc['val_auroc_std']:.3f} (expect ~0.5)")
     print("  probe vs logits (held-out error AUROC):", {k: round(v, 3) for k, v in s["probe_vs_logits"].items()})
     if not n_val:
         print("  NOTE: rows above pick layer/C on the same folds they report (optimistic).")
