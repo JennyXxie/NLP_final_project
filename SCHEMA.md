@@ -8,7 +8,8 @@ questions that have both greedy and sampled outputs.
 |---|---|---|
 | `triviaqa_train`, `nq_open_train`, `web_questions_train` | train | 1,200 each |
 | `triviaqa_val`, `nq_open_val`, `web_questions_val` | val | 300 each |
-| `popqa_test`, `gsm8k_test` | test (held out, never used for training) | 500 each |
+| `triviaqa_test`, `nq_open_test`, `web_questions_test` | test, **in-domain**: same datasets as training, unseen questions | 300 each |
+| `popqa_test`, `gsm8k_test` | test, **transfer**: datasets never used for training | 500 each |
 
 ## Fields
 

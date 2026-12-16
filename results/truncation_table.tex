@@ -1,0 +1,30 @@
+% Truncation rates at the old and new token caps. Needs \usepackage{booktabs}. Include with \input{truncation_table}.
+% Source: outputs/generations/*.jsonl (5,500 questions, 10 samples each).
+%   New cap: greedy answers whose greedy_token_ids do not end in </s>; samples whose length reaches the cap.
+%   Old cap: share of these same outputs longer than the old cap, i.e. what it would have cut off.
+%   Sample lengths were not saved, so they are measured by re-tokenizing the text
+%   (on greedy answers, where the true length is known, this is exact for 99.7%).
+\begin{table}[t]
+\centering\small
+\caption{Share of outputs cut off by the token cap, before and after raising it from 48 to 256 new tokens
+(384 to 1,024 for GSM8K). Sample rates are estimated from re-tokenized text.}
+\label{tab:truncation}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Greedy answers (\%)} & \multicolumn{2}{c}{Samples (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Split & Questions & Old cap & New cap & Old cap & New cap \\
+\midrule
+TriviaQA train     & 1,200 &  4.1 & 0.0 &  5.6 & 0.1 \\
+TriviaQA val       &   300 &  1.7 & 0.0 &  4.5 & 0.1 \\
+NQ-open train      & 1,200 &  6.0 & 0.0 &  8.2 & 0.1 \\
+NQ-open val        &   300 &  4.3 & 0.0 &  8.2 & 0.0 \\
+WebQuestions train & 1,200 &  3.3 & 0.1 &  5.4 & 0.1 \\
+WebQuestions val   &   300 &  2.7 & 0.3 &  4.3 & 0.1 \\
+PopQA test         &   500 &  4.8 & 0.2 &  8.2 & 0.1 \\
+\midrule
+All factual        & 5,000 &  4.2 & 0.1 &  6.5 & 0.1 \\
+GSM8K test         &   500 & 14.2 & 0.6 & 14.8 & 0.2 \\
+\bottomrule
+\end{tabular}
+\end{table}

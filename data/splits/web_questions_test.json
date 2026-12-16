@@ -1,0 +1,2572 @@
+{
+ "dataset": "web_questions",
+ "split": "test",
+ "n": 300,
+ "seed": 42,
+ "source": {
+  "hf_id": "stanfordnlp/web_questions",
+  "hf_config": null,
+  "hf_split": "test",
+  "revision": "0e473cbe21d1e91ec18da343644498be6a3f5454"
+ },
+ "items": [
+  {
+   "id": "web_questions-test-282",
+   "question": "which countries share a border with russia?",
+   "gold_answers": [
+    "Ukraine",
+    "Belarus",
+    "Kazakhstan",
+    "Poland",
+    "Lithuania",
+    "Azerbaijan",
+    "Mongolia",
+    "North Korea",
+    "Georgia",
+    "Norway"
+   ]
+  },
+  {
+   "id": "web_questions-test-1229",
+   "question": "what timezone is elizabethtown kentucky?",
+   "gold_answers": [
+    "North American Eastern Time Zone"
+   ]
+  },
+  {
+   "id": "web_questions-test-189",
+   "question": "what region of the world is egypt associated with?",
+   "gold_answers": [
+    "Middle East"
+   ]
+  },
+  {
+   "id": "web_questions-test-1491",
+   "question": "who won the american league east in 2012?",
+   "gold_answers": [
+    "New York Yankees"
+   ]
+  },
+  {
+   "id": "web_questions-test-1980",
+   "question": "where is staten island ferry?",
+   "gold_answers": [
+    "Staten Island"
+   ]
+  },
+  {
+   "id": "web_questions-test-924",
+   "question": "what team did messi play for in 2010?",
+   "gold_answers": [
+    "Argentina national football team"
+   ]
+  },
+  {
+   "id": "web_questions-test-364",
+   "question": "what bible do catholics follow?",
+   "gold_answers": [
+    "Book of Nehemiah",
+    "The Bible",
+    "New Testament",
+    "Old Testament"
+   ]
+  },
+  {
+   "id": "web_questions-test-651",
+   "question": "what is the currency of germany now?",
+   "gold_answers": [
+    "Euro"
+   ]
+  },
+  {
+   "id": "web_questions-test-543",
+   "question": "what college did martin luther king jr go to?",
+   "gold_answers": [
+    "Morehouse College"
+   ]
+  },
+  {
+   "id": "web_questions-test-1261",
+   "question": "where did the battle of passchendaele happen?",
+   "gold_answers": [
+    "Passendale"
+   ]
+  },
+  {
+   "id": "web_questions-test-885",
+   "question": "who is sir james dyson?",
+   "gold_answers": [
+    "Designer",
+    "Industrial designer",
+    "Engineer",
+    "Inventor"
+   ]
+  },
+  {
+   "id": "web_questions-test-582",
+   "question": "what did galileo do to become famous?",
+   "gold_answers": [
+    "Astronomer"
+   ]
+  },
+  {
+   "id": "web_questions-test-57",
+   "question": "what was john quincy adams famous for?",
+   "gold_answers": [
+    "Secretary of State",
+    "President",
+    "Ambassador",
+    "Member of Congress",
+    "Senator"
+   ]
+  },
+  {
+   "id": "web_questions-test-467",
+   "question": "who played obi wan in episode 2?",
+   "gold_answers": [
+    "Ewan McGregor"
+   ]
+  },
+  {
+   "id": "web_questions-test-528",
+   "question": "what was james garfield most known for?",
+   "gold_answers": [
+    "United States Representative",
+    "President of the United States"
+   ]
+  },
+  {
+   "id": "web_questions-test-259",
+   "question": "where was david berkowitz arrested?",
+   "gold_answers": [
+    "New York City"
+   ]
+  },
+  {
+   "id": "web_questions-test-1318",
+   "question": "what type of government was utilized in ancient egypt?",
+   "gold_answers": [
+    "House of Representatives",
+    "Parliament of Egypt",
+    "Shura Council"
+   ]
+  },
+  {
+   "id": "web_questions-test-1922",
+   "question": "what offices did theodore roosevelt hold?",
+   "gold_answers": [
+    "President",
+    "Governor",
+    "Vice President"
+   ]
+  },
+  {
+   "id": "web_questions-test-1883",
+   "question": "where did robert downey jr go to jail?",
+   "gold_answers": [
+    "California Substance Abuse Treatment Facility and State Prison, Corcoran"
+   ]
+  },
+  {
+   "id": "web_questions-test-1251",
+   "question": "which countries speak germanic languages?",
+   "gold_answers": [
+    "Icelanders",
+    "Dutch people",
+    "Austrians",
+    "Faroese people",
+    "Danes",
+    "Flemish people",
+    "Frisians",
+    "Swedes",
+    "Germans",
+    "English people"
+   ]
+  },
+  {
+   "id": "web_questions-test-1480",
+   "question": "who did cher have a son with?",
+   "gold_answers": [
+    "Sonny",
+    "Gregg Allman"
+   ]
+  },
+  {
+   "id": "web_questions-test-437",
+   "question": "where did they find jenni rivera's body?",
+   "gold_answers": [
+    "Iturbide, Nuevo León"
+   ]
+  },
+  {
+   "id": "web_questions-test-2010",
+   "question": "what degrees does romney have?",
+   "gold_answers": [
+    "Juris Doctor",
+    "MBA",
+    "Bachelor of Arts"
+   ]
+  },
+  {
+   "id": "web_questions-test-1848",
+   "question": "what instrument does louis armstrong?",
+   "gold_answers": [
+    "Trumpeter"
+   ]
+  },
+  {
+   "id": "web_questions-test-798",
+   "question": "what states share a border with tennessee?",
+   "gold_answers": [
+    "Virginia"
+   ]
+  },
+  {
+   "id": "web_questions-test-1962",
+   "question": "what language do brazilians use?",
+   "gold_answers": [
+    "Pomeranian language",
+    "German Language",
+    "Portuguese Language",
+    "Plautdietsch Language",
+    "Hunsrückisch"
+   ]
+  },
+  {
+   "id": "web_questions-test-619",
+   "question": "who played victoria barkley?",
+   "gold_answers": [
+    "Barbara Stanwyck"
+   ]
+  },
+  {
+   "id": "web_questions-test-1943",
+   "question": "who founded the afl?",
+   "gold_answers": [
+    "Bud Adams"
+   ]
+  },
+  {
+   "id": "web_questions-test-1241",
+   "question": "where does the columbia river start?",
+   "gold_answers": [
+    "Columbia Lake"
+   ]
+  },
+  {
+   "id": "web_questions-test-971",
+   "question": "what style of music did bessie smith perform?",
+   "gold_answers": [
+    "Blues",
+    "Jazz"
+   ]
+  },
+  {
+   "id": "web_questions-test-1898",
+   "question": "what voices does seth macfarlane play on family guy?",
+   "gold_answers": [
+    "Peter Griffin",
+    "Mickey McFinnegan",
+    "Stewie Griffin",
+    "Jake Tucker",
+    "Glenn Quagmire",
+    "Carter Pewterschmidt",
+    "Stan Smith",
+    "Tom Tucker",
+    "Kevin Swanson",
+    "Brian Griffin"
+   ]
+  },
+  {
+   "id": "web_questions-test-1497",
+   "question": "what to see in montreal downtown?",
+   "gold_answers": [
+    "Casino de Montréal",
+    "Parc Jean-Drapeau",
+    "La Ronde",
+    "Canadian Centre for Architecture",
+    "Montreal Botanical Garden",
+    "Maisonneuve Park",
+    "La Fontaine Park",
+    "Mount Royal",
+    "Old City",
+    "Musée d'art contemporain de Montréal"
+   ]
+  },
+  {
+   "id": "web_questions-test-738",
+   "question": "what kind of government does japan have now?",
+   "gold_answers": [
+    "Parliamentary system",
+    "Unitary state",
+    "Constitutional monarchy"
+   ]
+  },
+  {
+   "id": "web_questions-test-1197",
+   "question": "what language do people speak in brazil?",
+   "gold_answers": [
+    "Portuguese Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-1348",
+   "question": "what team did peyton manning's dad play for?",
+   "gold_answers": [
+    "New Orleans"
+   ]
+  },
+  {
+   "id": "web_questions-test-1895",
+   "question": "what body of water does st lawrence river flow into?",
+   "gold_answers": [
+    "Gulf of Saint Lawrence"
+   ]
+  },
+  {
+   "id": "web_questions-test-767",
+   "question": "who are china's neighbors?",
+   "gold_answers": [
+    "Pakistan",
+    "Kyrgyzstan",
+    "Myanmar",
+    "Bhutan",
+    "Afghanistan",
+    "Tajikistan",
+    "India",
+    "Mongolia",
+    "Laos",
+    "Kazakhstan"
+   ]
+  },
+  {
+   "id": "web_questions-test-872",
+   "question": "where bin laden got killed?",
+   "gold_answers": [
+    "Abbottabad"
+   ]
+  },
+  {
+   "id": "web_questions-test-1658",
+   "question": "where do they speak turkish?",
+   "gold_answers": [
+    "Turkey",
+    "Republic of Macedonia",
+    "Austria",
+    "Cyprus",
+    "Republic of Kosovo"
+   ]
+  },
+  {
+   "id": "web_questions-test-1427",
+   "question": "who was the secretary of state when andrew jackson was president?",
+   "gold_answers": [
+    "Martin Van Buren"
+   ]
+  },
+  {
+   "id": "web_questions-test-1709",
+   "question": "what does bentley mean?",
+   "gold_answers": [
+    "Bentley Motors Limited"
+   ]
+  },
+  {
+   "id": "web_questions-test-296",
+   "question": "what kind of government does libya have today?",
+   "gold_answers": [
+    "Provisional government",
+    "Parliamentary republic"
+   ]
+  },
+  {
+   "id": "web_questions-test-1542",
+   "question": "what school does james franco go to?",
+   "gold_answers": [
+    "Yale University"
+   ]
+  },
+  {
+   "id": "web_questions-test-668",
+   "question": "what has kristen stewart acted in?",
+   "gold_answers": [
+    "New Moon",
+    "Eclipse",
+    "The Runaways",
+    "Snow White and the Huntsman",
+    "Twilight",
+    "The Twilight Saga: Breaking Dawn - Part 1"
+   ]
+  },
+  {
+   "id": "web_questions-test-856",
+   "question": "what types of art did andy warhol do?",
+   "gold_answers": [
+    "Pop art"
+   ]
+  },
+  {
+   "id": "web_questions-test-740",
+   "question": "who was selena gomez in barney and friends?",
+   "gold_answers": [
+    "Gianna"
+   ]
+  },
+  {
+   "id": "web_questions-test-439",
+   "question": "where is the time zone line in south dakota?",
+   "gold_answers": [
+    "Mountain Time Zone",
+    "Central Time Zone",
+    "UTC−07:00",
+    "UTC−06:00"
+   ]
+  },
+  {
+   "id": "web_questions-test-115",
+   "question": "what super bowl did peyton manning win?",
+   "gold_answers": [
+    "2006 NFL season"
+   ]
+  },
+  {
+   "id": "web_questions-test-2004",
+   "question": "what the time zone in japan?",
+   "gold_answers": [
+    "Japan Standard Time",
+    "UTC+09:00"
+   ]
+  },
+  {
+   "id": "web_questions-test-899",
+   "question": "where is olympic national park wa?",
+   "gold_answers": [
+    "Jefferson County",
+    "Washington"
+   ]
+  },
+  {
+   "id": "web_questions-test-409",
+   "question": "where did giuliana rancic grow up?",
+   "gold_answers": [
+    "Naples"
+   ]
+  },
+  {
+   "id": "web_questions-test-1951",
+   "question": "who won the michigan ohio state game 2012?",
+   "gold_answers": [
+    "Ohio State Buckeyes football"
+   ]
+  },
+  {
+   "id": "web_questions-test-1158",
+   "question": "who did australia fight in the first world war?",
+   "gold_answers": [
+    "United Kingdom",
+    "United States of America",
+    "Italy",
+    "Russia",
+    "France"
+   ]
+  },
+  {
+   "id": "web_questions-test-1575",
+   "question": "what products and\\/or services does google offer customers?",
+   "gold_answers": [
+    "Google Maps",
+    "Google Calendar",
+    "Google SketchUp",
+    "Google Docs and Spreadsheets",
+    "Blogger",
+    "Picasa",
+    "Google Talk",
+    "Google X",
+    "Gmail"
+   ]
+  },
+  {
+   "id": "web_questions-test-2016",
+   "question": "where does fabio capello come from?",
+   "gold_answers": [
+    "Italy"
+   ]
+  },
+  {
+   "id": "web_questions-test-1484",
+   "question": "what prompted shakespeare to write poetry?",
+   "gold_answers": [
+    "Thomas More",
+    "Ovid",
+    "Geoffrey Chaucer",
+    "Plutarch",
+    "Terence",
+    "Thomas Kyd",
+    "Plautus",
+    "Michel de Montaigne",
+    "John Pory",
+    "Christopher Marlowe"
+   ]
+  },
+  {
+   "id": "web_questions-test-1952",
+   "question": "where was the prophet mohammed from?",
+   "gold_answers": [
+    "Mecca"
+   ]
+  },
+  {
+   "id": "web_questions-test-1091",
+   "question": "what type of religions are in the united states?",
+   "gold_answers": [
+    "Unitarian Universalism",
+    "Judaism",
+    "Christianity",
+    "Atheism",
+    "Buddhism",
+    "Hinduism",
+    "Islam"
+   ]
+  },
+  {
+   "id": "web_questions-test-1553",
+   "question": "where does sami yusuf live?",
+   "gold_answers": [
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "web_questions-test-799",
+   "question": "what to see and do in vancouver washington?",
+   "gold_answers": [
+    "Slocum House",
+    "Fort Vancouver",
+    "Fort Vancouver Barracks Officers Row",
+    "Fort Vancouver National Historic Site",
+    "Vancouver National Historic Reserve Historic District",
+    "Officers Row",
+    "House of Providence",
+    "Covington House",
+    "Evergreen Hotel",
+    "Hidden Houses"
+   ]
+  },
+  {
+   "id": "web_questions-test-1555",
+   "question": "what is the parliament of nepal called?",
+   "gold_answers": [
+    "Parliament of Nepal",
+    "Constituent assembly",
+    "Nepal House of Representatives",
+    "Nepalese Constituent Assembly",
+    "National Assembly of Nepal"
+   ]
+  },
+  {
+   "id": "web_questions-test-1931",
+   "question": "what other organisms did mendel use in experiments?",
+   "gold_answers": [
+    "Experiments in plant hybridisation"
+   ]
+  },
+  {
+   "id": "web_questions-test-326",
+   "question": "what did gerald r ford die from?",
+   "gold_answers": [
+    "Cardiovascular disease"
+   ]
+  },
+  {
+   "id": "web_questions-test-1837",
+   "question": "what to do in bangkok in 4 days?",
+   "gold_answers": [
+    "MRT Blue Line",
+    "Wat Benchamabophit",
+    "Grand Palace",
+    "Ananta Samakhom Throne Hall",
+    "Wat Saket",
+    "Khaosan Road",
+    "Bangkok National Museum",
+    "Samutprakarn Crocodile Farm and Zoo",
+    "Wat Pho",
+    "Wat Arun"
+   ]
+  },
+  {
+   "id": "web_questions-test-1006",
+   "question": "what movies is omar epps in?",
+   "gold_answers": [
+    "Daybreak",
+    "Major League II",
+    "Scream 2",
+    "First Time Felon",
+    "Breakfast of Champions",
+    "Juice",
+    "The Program",
+    "Deadly Voyage",
+    "Higher Learning",
+    "Don't Be a Menace to South Central While Drinking Your Juice in the Hood"
+   ]
+  },
+  {
+   "id": "web_questions-test-816",
+   "question": "where is belgium germany?",
+   "gold_answers": [
+    "Western Europe"
+   ]
+  },
+  {
+   "id": "web_questions-test-480",
+   "question": "where does name pennsylvania come from?",
+   "gold_answers": [
+    "William Penn"
+   ]
+  },
+  {
+   "id": "web_questions-test-433",
+   "question": "who has played lex luthor?",
+   "gold_answers": [
+    "Anthony LaPaglia",
+    "Kevin Spacey",
+    "Clancy Brown",
+    "James Marsters",
+    "Gene Hackman"
+   ]
+  },
+  {
+   "id": "web_questions-test-1740",
+   "question": "who is angelina jolies brother?",
+   "gold_answers": [
+    "James Haven"
+   ]
+  },
+  {
+   "id": "web_questions-test-1841",
+   "question": "what does ss stand for in hitler's army?",
+   "gold_answers": [
+    "Schutzstaffel"
+   ]
+  },
+  {
+   "id": "web_questions-test-894",
+   "question": "what date did sally pearson won gold?",
+   "gold_answers": [
+    "2008 Summer Olympics",
+    "2012 Summer Olympics"
+   ]
+  },
+  {
+   "id": "web_questions-test-263",
+   "question": "what are aristotle's contributions to science?",
+   "gold_answers": [
+    "Politics",
+    "Ethics",
+    "Aesthetics",
+    "Metaphysics"
+   ]
+  },
+  {
+   "id": "web_questions-test-192",
+   "question": "what are republicans views on health care?",
+   "gold_answers": [
+    "20003"
+   ]
+  },
+  {
+   "id": "web_questions-test-715",
+   "question": "when does parliament sit in canberra?",
+   "gold_answers": [
+    "Old Parliament House, Canberra"
+   ]
+  },
+  {
+   "id": "web_questions-test-1759",
+   "question": "what 3 states border florida?",
+   "gold_answers": [
+    "Alabama",
+    "Georgia"
+   ]
+  },
+  {
+   "id": "web_questions-test-150",
+   "question": "what language does cuba speak?",
+   "gold_answers": [
+    "Spanish Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-797",
+   "question": "what is the zip code for newark california?",
+   "gold_answers": [
+    "94560"
+   ]
+  },
+  {
+   "id": "web_questions-test-912",
+   "question": "what currency should i take to turkey?",
+   "gold_answers": [
+    "Turkish lira"
+   ]
+  },
+  {
+   "id": "web_questions-test-151",
+   "question": "where did aaron rodgers go to high school?",
+   "gold_answers": [
+    "Pleasant Valley High School"
+   ]
+  },
+  {
+   "id": "web_questions-test-271",
+   "question": "where did mitt romney's parents come from?",
+   "gold_answers": [
+    "Bloomfield Hills"
+   ]
+  },
+  {
+   "id": "web_questions-test-1746",
+   "question": "where is burundi country?",
+   "gold_answers": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "web_questions-test-1114",
+   "question": "what countries makes up the uk?",
+   "gold_answers": [
+    "Scotland",
+    "England",
+    "Wales",
+    "Northern Ireland"
+   ]
+  },
+  {
+   "id": "web_questions-test-1077",
+   "question": "what language do the russian speak?",
+   "gold_answers": [
+    "Yiddish Language",
+    "Chuvash Language",
+    "Russian Language",
+    "Tatar Language",
+    "Ukrainian Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-1487",
+   "question": "where does kate middleton live 2012?",
+   "gold_answers": [
+    "Reading"
+   ]
+  },
+  {
+   "id": "web_questions-test-53",
+   "question": "who won the battle of gettysburg union or confederate?",
+   "gold_answers": [
+    "Union"
+   ]
+  },
+  {
+   "id": "web_questions-test-333",
+   "question": "what movies did morgan freeman star in?",
+   "gold_answers": [
+    "10 Items or Less",
+    "Batman Begins",
+    "All About Us",
+    "A Raisin in the Sun",
+    "Bruce Almighty",
+    "Amistad",
+    "Brubaker",
+    "An Unfinished Life",
+    "A Man Called Adam",
+    "Along Came a Spider"
+   ]
+  },
+  {
+   "id": "web_questions-test-7",
+   "question": "where was george washington carver from?",
+   "gold_answers": [
+    "Diamond"
+   ]
+  },
+  {
+   "id": "web_questions-test-720",
+   "question": "where is the empire of ghana?",
+   "gold_answers": [
+    "West Africa"
+   ]
+  },
+  {
+   "id": "web_questions-test-463",
+   "question": "who is princess leia in star wars?",
+   "gold_answers": [
+    "Carrie Fisher"
+   ]
+  },
+  {
+   "id": "web_questions-test-27",
+   "question": "who did france surrender to in ww2?",
+   "gold_answers": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "web_questions-test-1015",
+   "question": "what town did justin bieber grew up in?",
+   "gold_answers": [
+    "London"
+   ]
+  },
+  {
+   "id": "web_questions-test-73",
+   "question": "what language do the maasai tribe speak?",
+   "gold_answers": [
+    "Maasai Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-1911",
+   "question": "where did scott fitzgerald go to college?",
+   "gold_answers": [
+    "Princeton University"
+   ]
+  },
+  {
+   "id": "web_questions-test-1665",
+   "question": "where is the latin language from?",
+   "gold_answers": [
+    "Italic languages",
+    "Indo-European languages"
+   ]
+  },
+  {
+   "id": "web_questions-test-163",
+   "question": "what year did the seahawks win the superbowl?",
+   "gold_answers": [
+    "2006 NFL season"
+   ]
+  },
+  {
+   "id": "web_questions-test-1065",
+   "question": "who does darth vaders voice?",
+   "gold_answers": [
+    "James Earl Jones"
+   ]
+  },
+  {
+   "id": "web_questions-test-324",
+   "question": "what role did alexander hamilton play in the constitution?",
+   "gold_answers": [
+    "Financier"
+   ]
+  },
+  {
+   "id": "web_questions-test-325",
+   "question": "who is shakira married to?",
+   "gold_answers": [
+    "Gerard Piqué"
+   ]
+  },
+  {
+   "id": "web_questions-test-1640",
+   "question": "where is tunis on a map?",
+   "gold_answers": [
+    "Tunisia",
+    "Africa",
+    "Tunis Governorate"
+   ]
+  },
+  {
+   "id": "web_questions-test-2030",
+   "question": "where is roswell area 51?",
+   "gold_answers": [
+    "Roswell"
+   ]
+  },
+  {
+   "id": "web_questions-test-1106",
+   "question": "what team does david beckham play for in 2012?",
+   "gold_answers": [
+    "LA Galaxy"
+   ]
+  },
+  {
+   "id": "web_questions-test-328",
+   "question": "where did kevin love go to college?",
+   "gold_answers": [
+    "University of California, Los Angeles"
+   ]
+  },
+  {
+   "id": "web_questions-test-654",
+   "question": "what are egyptian money called?",
+   "gold_answers": [
+    "Egyptian pound"
+   ]
+  },
+  {
+   "id": "web_questions-test-74",
+   "question": "who did benjamin franklin get married to?",
+   "gold_answers": [
+    "Deborah Read"
+   ]
+  },
+  {
+   "id": "web_questions-test-1514",
+   "question": "what makes the film so popular back in london?",
+   "gold_answers": [
+    "Cambridge"
+   ]
+  },
+  {
+   "id": "web_questions-test-750",
+   "question": "where can you find wind turbines in canada?",
+   "gold_answers": [
+    "Alberta"
+   ]
+  },
+  {
+   "id": "web_questions-test-286",
+   "question": "what school did karl benz go to?",
+   "gold_answers": [
+    "Karlsruhe Institute of Technology",
+    "University of Karlsruhe"
+   ]
+  },
+  {
+   "id": "web_questions-test-1105",
+   "question": "where do scottish people originate from?",
+   "gold_answers": [
+    "Celts",
+    "Europeans"
+   ]
+  },
+  {
+   "id": "web_questions-test-523",
+   "question": "what is the largest nation in europe?",
+   "gold_answers": [
+    "Russia"
+   ]
+  },
+  {
+   "id": "web_questions-test-1685",
+   "question": "where did benjamin franklin went to school?",
+   "gold_answers": [
+    "Boston Latin School"
+   ]
+  },
+  {
+   "id": "web_questions-test-1968",
+   "question": "what was the cause of death for laci peterson?",
+   "gold_answers": [
+    "Murder"
+   ]
+  },
+  {
+   "id": "web_questions-test-1332",
+   "question": "when does the vietnam war end?",
+   "gold_answers": [
+    "1970s"
+   ]
+  },
+  {
+   "id": "web_questions-test-1743",
+   "question": "who was king after leonidas died?",
+   "gold_answers": [
+    "Pleistarchus"
+   ]
+  },
+  {
+   "id": "web_questions-test-153",
+   "question": "what are the sights to see in madrid?",
+   "gold_answers": [
+    "Paseo del Prado",
+    "Thyssen-Bornemisza Museum",
+    "Almudena Cathedral",
+    "Plaza de Cibeles",
+    "Puerta del Sol",
+    "Royal Palace of Madrid",
+    "Museo de Lazaro Galdiano",
+    "Gran Vía",
+    "Museo Nacional Centro de Arte Reina Sofía",
+    "Plaza Mayor, Madrid"
+   ]
+  },
+  {
+   "id": "web_questions-test-873",
+   "question": "where does toronto get its water from?",
+   "gold_answers": [
+    "Ashbridges Bay Wastewater Treatment Plant"
+   ]
+  },
+  {
+   "id": "web_questions-test-677",
+   "question": "after how many years are the olympic games held?",
+   "gold_answers": [
+    "Once every two years"
+   ]
+  },
+  {
+   "id": "web_questions-test-1173",
+   "question": "where is walton county ga?",
+   "gold_answers": [
+    "Atlanta-Sandy Springs-Marietta, GA Metropolitan Statistical Area",
+    "Georgia"
+   ]
+  },
+  {
+   "id": "web_questions-test-1948",
+   "question": "what does british colony mean?",
+   "gold_answers": [
+    "British American"
+   ]
+  },
+  {
+   "id": "web_questions-test-35",
+   "question": "what county is frederick md in?",
+   "gold_answers": [
+    "Frederick County"
+   ]
+  },
+  {
+   "id": "web_questions-test-685",
+   "question": "where does chef ina garten live?",
+   "gold_answers": [
+    "Brooklyn"
+   ]
+  },
+  {
+   "id": "web_questions-test-1643",
+   "question": "who does the voice for chucky in child's play?",
+   "gold_answers": [
+    "Brad Dourif"
+   ]
+  },
+  {
+   "id": "web_questions-test-822",
+   "question": "what did dr jack kevorkian do?",
+   "gold_answers": [
+    "Assisted suicide"
+   ]
+  },
+  {
+   "id": "web_questions-test-801",
+   "question": "what kind of government is egypt?",
+   "gold_answers": [
+    "Semi-presidential system",
+    "Constitutional republic",
+    "Republic",
+    "Unitary state"
+   ]
+  },
+  {
+   "id": "web_questions-test-648",
+   "question": "who did kimberly williams marry?",
+   "gold_answers": [
+    "Brad Paisley"
+   ]
+  },
+  {
+   "id": "web_questions-test-315",
+   "question": "where was country singer george jones born?",
+   "gold_answers": [
+    "Saratoga"
+   ]
+  },
+  {
+   "id": "web_questions-test-1947",
+   "question": "what currency do they use in switzerland?",
+   "gold_answers": [
+    "Swiss franc"
+   ]
+  },
+  {
+   "id": "web_questions-test-1083",
+   "question": "where president obama was born?",
+   "gold_answers": [
+    "Honolulu"
+   ]
+  },
+  {
+   "id": "web_questions-test-237",
+   "question": "what did fred durst do?",
+   "gold_answers": [
+    "Musician"
+   ]
+  },
+  {
+   "id": "web_questions-test-1119",
+   "question": "what is colorado technical university?",
+   "gold_answers": [
+    "Career Education Corporation"
+   ]
+  },
+  {
+   "id": "web_questions-test-934",
+   "question": "where did joseph's family live?",
+   "gold_answers": [
+    "Canaan"
+   ]
+  },
+  {
+   "id": "web_questions-test-139",
+   "question": "where is the nra headquarters located?",
+   "gold_answers": [
+    "Fairfax"
+   ]
+  },
+  {
+   "id": "web_questions-test-1621",
+   "question": "what political party is jerry brown?",
+   "gold_answers": [
+    "Democratic Party",
+    "California Democratic Party"
+   ]
+  },
+  {
+   "id": "web_questions-test-821",
+   "question": "what did pamela courson die from?",
+   "gold_answers": [
+    "Heroin overdose",
+    "Drug overdose"
+   ]
+  },
+  {
+   "id": "web_questions-test-679",
+   "question": "when was the last time the ny knicks won a playoff game?",
+   "gold_answers": [
+    "1973 NBA Finals"
+   ]
+  },
+  {
+   "id": "web_questions-test-918",
+   "question": "who is the king of cambodia now?",
+   "gold_answers": [
+    "Norodom Sihamoni"
+   ]
+  },
+  {
+   "id": "web_questions-test-1845",
+   "question": "what standard time is texas?",
+   "gold_answers": [
+    "Central Time Zone"
+   ]
+  },
+  {
+   "id": "web_questions-test-249",
+   "question": "what was the cause of death for bruce lee?",
+   "gold_answers": [
+    "Cerebral edema"
+   ]
+  },
+  {
+   "id": "web_questions-test-368",
+   "question": "what high school did lil wayne graduate from?",
+   "gold_answers": [
+    "Mcmain Magnet Secondary School"
+   ]
+  },
+  {
+   "id": "web_questions-test-351",
+   "question": "who owns the portland press herald?",
+   "gold_answers": [
+    "Blethen Maine Newspapers, Inc."
+   ]
+  },
+  {
+   "id": "web_questions-test-1441",
+   "question": "where all did picasso live?",
+   "gold_answers": [
+    "Málaga",
+    "France"
+   ]
+  },
+  {
+   "id": "web_questions-test-1963",
+   "question": "what position did vince lombardi play?",
+   "gold_answers": [
+    "Right Guard"
+   ]
+  },
+  {
+   "id": "web_questions-test-199",
+   "question": "what type of government does iraq have now?",
+   "gold_answers": [
+    "Parliamentary system",
+    "Federation",
+    "Republic",
+    "Federal republic",
+    "Parliamentary republic"
+   ]
+  },
+  {
+   "id": "web_questions-test-288",
+   "question": "when does jewish new year start?",
+   "gold_answers": [
+    "Yiddish Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-1874",
+   "question": "who does portugal trade with?",
+   "gold_answers": [
+    "Angola",
+    "Algeria",
+    "Libya",
+    "Tunisia",
+    "Morocco",
+    "Mozambique"
+   ]
+  },
+  {
+   "id": "web_questions-test-128",
+   "question": "who plays juni cortez?",
+   "gold_answers": [
+    "Daryl Sabara"
+   ]
+  },
+  {
+   "id": "web_questions-test-936",
+   "question": "where were greek temples built?",
+   "gold_answers": [
+    "Europe"
+   ]
+  },
+  {
+   "id": "web_questions-test-615",
+   "question": "what were the names of henry viii's three children?",
+   "gold_answers": [
+    "Prince Henry, Duke of Cornwall",
+    "Edward VI of England",
+    "Mary I of England",
+    "Edward Tudor",
+    "Henry, Duke of Cornwall",
+    "Elizabeth I of England",
+    "Henry FitzRoy, 1st Duke of Richmond and Somerset",
+    "Henry Tudor"
+   ]
+  },
+  {
+   "id": "web_questions-test-1564",
+   "question": "what did bobby darin die of?",
+   "gold_answers": [
+    "Surgical complications"
+   ]
+  },
+  {
+   "id": "web_questions-test-1920",
+   "question": "who is rick scott?",
+   "gold_answers": [
+    "Investor",
+    "Businessperson",
+    "Politician",
+    "Lawyer"
+   ]
+  },
+  {
+   "id": "web_questions-test-1652",
+   "question": "what language they speak in scotland?",
+   "gold_answers": [
+    "Scottish English"
+   ]
+  },
+  {
+   "id": "web_questions-test-817",
+   "question": "where did starbucks get their logo?",
+   "gold_answers": [
+    "Howard Schultz"
+   ]
+  },
+  {
+   "id": "web_questions-test-207",
+   "question": "where is harvard university?",
+   "gold_answers": [
+    "Massachusetts"
+   ]
+  },
+  {
+   "id": "web_questions-test-947",
+   "question": "what to see in toronto top 10?",
+   "gold_answers": [
+    "Edwards Gardens",
+    "Black Creek Pioneer Village",
+    "Distillery District",
+    "CN Tower",
+    "Art Gallery of Ontario",
+    "Chinatown, Toronto",
+    "BMO Field",
+    "Bata Shoe Museum",
+    "Air Canada Centre",
+    "Cabbagetown, Toronto"
+   ]
+  },
+  {
+   "id": "web_questions-test-597",
+   "question": "what style of music does john mayer play?",
+   "gold_answers": [
+    "Soul music",
+    "Pop rock",
+    "Pop music",
+    "Indie rock",
+    "Blues-rock",
+    "Blue-eyed soul",
+    "Soul rock",
+    "Rock music",
+    "Blues",
+    "Acoustic music"
+   ]
+  },
+  {
+   "id": "web_questions-test-1660",
+   "question": "who will the cavaliers draft 2012?",
+   "gold_answers": [
+    "Dion Waiters"
+   ]
+  },
+  {
+   "id": "web_questions-test-1600",
+   "question": "what honor did agatha christie receive in 1971?",
+   "gold_answers": [
+    "Dame Commander of the Order of the British Empire"
+   ]
+  },
+  {
+   "id": "web_questions-test-511",
+   "question": "where did holly madison get her breast implants?",
+   "gold_answers": [
+    "United States of America"
+   ]
+  },
+  {
+   "id": "web_questions-test-1243",
+   "question": "what banjo does scott avett play?",
+   "gold_answers": [
+    "Banjo"
+   ]
+  },
+  {
+   "id": "web_questions-test-956",
+   "question": "what type of government did thomas jefferson prefer?",
+   "gold_answers": [
+    "Unitarianism"
+   ]
+  },
+  {
+   "id": "web_questions-test-1465",
+   "question": "what kind of government is south korea?",
+   "gold_answers": [
+    "Sovereign state"
+   ]
+  },
+  {
+   "id": "web_questions-test-829",
+   "question": "who was frida kahlo influenced by?",
+   "gold_answers": [
+    "Diego Rivera"
+   ]
+  },
+  {
+   "id": "web_questions-test-1840",
+   "question": "what do they speak in norway?",
+   "gold_answers": [
+    "Nynorsk",
+    "Norwegian Language",
+    "Bokmål"
+   ]
+  },
+  {
+   "id": "web_questions-test-383",
+   "question": "what language do chinese people write in?",
+   "gold_answers": [
+    "Traditional Chinese characters",
+    "Chinese",
+    "Simplified Chinese character",
+    "'Phags-pa script",
+    "Nüshu script",
+    "Chinese characters"
+   ]
+  },
+  {
+   "id": "web_questions-test-1109",
+   "question": "who did tom landry play for?",
+   "gold_answers": [
+    "Texas Longhorns football",
+    "New York Giants",
+    "New York Yankees"
+   ]
+  },
+  {
+   "id": "web_questions-test-241",
+   "question": "who plays the voice of brian on family guy?",
+   "gold_answers": [
+    "Seth MacFarlane"
+   ]
+  },
+  {
+   "id": "web_questions-test-649",
+   "question": "what other movies has ryan gosling been in?",
+   "gold_answers": [
+    "The United States of Leland",
+    "Half Nelson",
+    "The Slaughter Rule",
+    "Stay",
+    "Lars and the Real Girl",
+    "The Believer",
+    "Fracture",
+    "Murder by Numbers",
+    "The Notebook",
+    "All Good Things"
+   ]
+  },
+  {
+   "id": "web_questions-test-12",
+   "question": "who is governor of ohio 2011?",
+   "gold_answers": [
+    "John Kasich"
+   ]
+  },
+  {
+   "id": "web_questions-test-118",
+   "question": "who fought in the gulf war 1991?",
+   "gold_answers": [
+    "Saudi Arabia",
+    "Australia",
+    "United States of America",
+    "France",
+    "United Kingdom",
+    "Argentina",
+    "Iraq"
+   ]
+  },
+  {
+   "id": "web_questions-test-1811",
+   "question": "who are the senators of new jersey now?",
+   "gold_answers": [
+    "Bob Menendez"
+   ]
+  },
+  {
+   "id": "web_questions-test-1987",
+   "question": "what materials did eduardo paolozzi use in his work?",
+   "gold_answers": [
+    "Sculpture"
+   ]
+  },
+  {
+   "id": "web_questions-test-1144",
+   "question": "what are the major trading partners of germany?",
+   "gold_answers": [
+    "Madagascar",
+    "Scotland",
+    "Tuvalu",
+    "Tanzania",
+    "Nepal",
+    "United States of America",
+    "Antigua and Barbuda"
+   ]
+  },
+  {
+   "id": "web_questions-test-54",
+   "question": "what country did adolf hitler control?",
+   "gold_answers": [
+    "Germany"
+   ]
+  },
+  {
+   "id": "web_questions-test-1627",
+   "question": "what are malaysian coins called?",
+   "gold_answers": [
+    "Malaysian ringgit"
+   ]
+  },
+  {
+   "id": "web_questions-test-978",
+   "question": "what book did benjamin franklin published?",
+   "gold_answers": [
+    "A Dissertation on Liberty and Necessity, Pleasure and Pain",
+    "A letter from Mr. Franklin to Mr. Peter Collinson, F.R.S. concerning the effect of lightning ; A letter of Benjamin Franklin, Esq. to Mr. Peter Collinson, F.R.S. concerning an electrical kite",
+    "A letter of advice to a young man concerning marriage",
+    "A Letter By Dr. Franklin To The Royal Academy Of Brussels",
+    "Apology for printers",
+    "A parable",
+    "\"\"The sayings of Poor Richard\"\"",
+    "A letter from B. Franklin to a young man",
+    "Address",
+    "America's Big Ben"
+   ]
+  },
+  {
+   "id": "web_questions-test-130",
+   "question": "who did carrie ann inaba get engaged to?",
+   "gold_answers": [
+    "Jesse Sloan"
+   ]
+  },
+  {
+   "id": "web_questions-test-707",
+   "question": "who played cletus hogg?",
+   "gold_answers": [
+    "Jack Polick"
+   ]
+  },
+  {
+   "id": "web_questions-test-1075",
+   "question": "where were the great pyramids of giza built?",
+   "gold_answers": [
+    "Giza Plateau"
+   ]
+  },
+  {
+   "id": "web_questions-test-1092",
+   "question": "who did viggo mortensen play in lord of the rings?",
+   "gold_answers": [
+    "Aragorn"
+   ]
+  },
+  {
+   "id": "web_questions-test-1412",
+   "question": "when was christopher columbus first expedition?",
+   "gold_answers": [
+    "1492 Conquest of Paradise"
+   ]
+  },
+  {
+   "id": "web_questions-test-2024",
+   "question": "in which state was the battle of antietam fought?",
+   "gold_answers": [
+    "9/17/1862"
+   ]
+  },
+  {
+   "id": "web_questions-test-487",
+   "question": "who did veronica lake mary?",
+   "gold_answers": [
+    "André De Toth",
+    "Joseph A. McCarthy",
+    "Robert Carleton-Munro",
+    "John S. Detlie"
+   ]
+  },
+  {
+   "id": "web_questions-test-1044",
+   "question": "who did cristiano ronaldo play for in 2010?",
+   "gold_answers": [
+    "Real Madrid C.F."
+   ]
+  },
+  {
+   "id": "web_questions-test-1834",
+   "question": "what did george washington carver made?",
+   "gold_answers": [
+    "Peanut butter"
+   ]
+  },
+  {
+   "id": "web_questions-test-1707",
+   "question": "who plays lex luthor on smallville?",
+   "gold_answers": [
+    "Michael Rosenbaum"
+   ]
+  },
+  {
+   "id": "web_questions-test-1668",
+   "question": "what did andy irons die from?",
+   "gold_answers": [
+    "Myocardial infarction"
+   ]
+  },
+  {
+   "id": "web_questions-test-1779",
+   "question": "when did president theodore roosevelt take office?",
+   "gold_answers": [
+    "9/14/1901"
+   ]
+  },
+  {
+   "id": "web_questions-test-1164",
+   "question": "what type of art does claude monet do?",
+   "gold_answers": [
+    "Impressionism"
+   ]
+  },
+  {
+   "id": "web_questions-test-728",
+   "question": "what is the name of the speaker of the house of representatives now 2011?",
+   "gold_answers": [
+    "Nancy Pelosi"
+   ]
+  },
+  {
+   "id": "web_questions-test-641",
+   "question": "what hemisphere is africa located in?",
+   "gold_answers": [
+    "Northern Hemisphere",
+    "Southern Hemisphere"
+   ]
+  },
+  {
+   "id": "web_questions-test-1125",
+   "question": "what area of science did sir isaac newton study?",
+   "gold_answers": [
+    "Mathematics",
+    "Algebra"
+   ]
+  },
+  {
+   "id": "web_questions-test-568",
+   "question": "when did michael vick start playing for the eagles?",
+   "gold_answers": [
+    "2009 NFL season"
+   ]
+  },
+  {
+   "id": "web_questions-test-1684",
+   "question": "what influenced william shakespeare to start writing?",
+   "gold_answers": [
+    "Thomas More",
+    "Ovid",
+    "Geoffrey Chaucer",
+    "Plutarch",
+    "Terence",
+    "Thomas Kyd",
+    "Plautus",
+    "Michel de Montaigne",
+    "John Pory",
+    "Christopher Marlowe"
+   ]
+  },
+  {
+   "id": "web_questions-test-628",
+   "question": "what animal represents california?",
+   "gold_answers": [
+    "California grizzly bear"
+   ]
+  },
+  {
+   "id": "web_questions-test-1921",
+   "question": "where did the crimean war take place?",
+   "gold_answers": [
+    "Caucasus",
+    "White Sea",
+    "Baltic Sea",
+    "Balkans",
+    "Black Sea",
+    "Crimea"
+   ]
+  },
+  {
+   "id": "web_questions-test-578",
+   "question": "who was kobe bryant drafted by?",
+   "gold_answers": [
+    "Los Angeles Lakers"
+   ]
+  },
+  {
+   "id": "web_questions-test-1230",
+   "question": "what to see in christchurch new zealand?",
+   "gold_answers": [
+    "Lincoln",
+    "Christchurch Botanic Gardens",
+    "Avon River",
+    "Merivale",
+    "Rochester and Rutherford Hall",
+    "Al-Huda Islamic Charitable Trust - HICT",
+    "Orana Wildlife Park",
+    "Hagley Park",
+    "Lancaster Park",
+    "Queen Elizabeth II Park"
+   ]
+  },
+  {
+   "id": "web_questions-test-940",
+   "question": "who did ricky martin started his career with?",
+   "gold_answers": [
+    "Menudo"
+   ]
+  },
+  {
+   "id": "web_questions-test-1927",
+   "question": "what city did marco polo came from?",
+   "gold_answers": [
+    "Venice"
+   ]
+  },
+  {
+   "id": "web_questions-test-1454",
+   "question": "where did madonna grew up?",
+   "gold_answers": [
+    "Bay City"
+   ]
+  },
+  {
+   "id": "web_questions-test-590",
+   "question": "who is in charge of libya now?",
+   "gold_answers": [
+    "President of the General National Congress of Libya"
+   ]
+  },
+  {
+   "id": "web_questions-test-22",
+   "question": "what kind government does egypt have?",
+   "gold_answers": [
+    "Semi-presidential system",
+    "Constitutional republic",
+    "Republic",
+    "Unitary state"
+   ]
+  },
+  {
+   "id": "web_questions-test-757",
+   "question": "who is angelina jolie mom and dad?",
+   "gold_answers": [
+    "Jon Voight",
+    "Marcheline Bertrand"
+   ]
+  },
+  {
+   "id": "web_questions-test-1524",
+   "question": "who invented islamic religion?",
+   "gold_answers": [
+    "Muhammad"
+   ]
+  },
+  {
+   "id": "web_questions-test-451",
+   "question": "what did alice paul accomplish?",
+   "gold_answers": [
+    "Silent Sentinels",
+    "National Woman's Party"
+   ]
+  },
+  {
+   "id": "web_questions-test-43",
+   "question": "what did george clemenceau do?",
+   "gold_answers": [
+    "Newspaper",
+    "Physician",
+    "Statesman",
+    "Publisher"
+   ]
+  },
+  {
+   "id": "web_questions-test-887",
+   "question": "what high school did maya angelou go to?",
+   "gold_answers": [
+    "George Washington High School"
+   ]
+  },
+  {
+   "id": "web_questions-test-1758",
+   "question": "where do they speak afrikaans?",
+   "gold_answers": [
+    "Namibia",
+    "South Africa"
+   ]
+  },
+  {
+   "id": "web_questions-test-658",
+   "question": "who wrote the gospel according to john?",
+   "gold_answers": [
+    "John the Evangelist"
+   ]
+  },
+  {
+   "id": "web_questions-test-1046",
+   "question": "what is jacksonville fl timezone?",
+   "gold_answers": [
+    "North American Eastern Time Zone"
+   ]
+  },
+  {
+   "id": "web_questions-test-811",
+   "question": "where is the phillies spring training stadium?",
+   "gold_answers": [
+    "Philadelphia"
+   ]
+  },
+  {
+   "id": "web_questions-test-15",
+   "question": "who is the minority leader of the house of representatives now?",
+   "gold_answers": [
+    "Nancy Pelosi"
+   ]
+  },
+  {
+   "id": "web_questions-test-1429",
+   "question": "what currency is accepted in new zealand?",
+   "gold_answers": [
+    "New Zealand dollar"
+   ]
+  },
+  {
+   "id": "web_questions-test-1282",
+   "question": "under what political system does the united states government operate?",
+   "gold_answers": [
+    "Presidential system",
+    "Federal republic",
+    "Representative democracy",
+    "Two-party system",
+    "Constitutional republic",
+    "Republic"
+   ]
+  },
+  {
+   "id": "web_questions-test-1750",
+   "question": "what city does paul ryan live in?",
+   "gold_answers": [
+    "Janesville"
+   ]
+  },
+  {
+   "id": "web_questions-test-1711",
+   "question": "when was the last time the la kings won a playoff series?",
+   "gold_answers": [
+    "2012 Stanley Cup Finals"
+   ]
+  },
+  {
+   "id": "web_questions-test-557",
+   "question": "what government did the roman empire have?",
+   "gold_answers": [
+    "Family dictatorship",
+    "Monarchy",
+    "Autocracy",
+    "Dictatorship"
+   ]
+  },
+  {
+   "id": "web_questions-test-1592",
+   "question": "what are all the songs justin bieber wrote?",
+   "gold_answers": [
+    "Catching Feelings",
+    "Down to Earth",
+    "Beauty and a Beat",
+    "All Around The World (featuring Ludacris)",
+    "Die in Your Arms",
+    "As Long As You Love Me (featuring Big Sean)",
+    "Baby",
+    "Believe",
+    "Be Alright",
+    "Boyfriend"
+   ]
+  },
+  {
+   "id": "web_questions-test-32",
+   "question": "what is the australian dollar called?",
+   "gold_answers": [
+    "Australian dollar"
+   ]
+  },
+  {
+   "id": "web_questions-test-1362",
+   "question": "who is the state governor of florida?",
+   "gold_answers": [
+    "Rick Scott"
+   ]
+  },
+  {
+   "id": "web_questions-test-1917",
+   "question": "what did charles babbage discover?",
+   "gold_answers": [
+    "The Difference Engine: Charles Babbage and the Quest to Build the First Computer"
+   ]
+  },
+  {
+   "id": "web_questions-test-398",
+   "question": "where is the university of the rockies located?",
+   "gold_answers": [
+    "United States of America",
+    "Colorado",
+    "Colorado Springs"
+   ]
+  },
+  {
+   "id": "web_questions-test-219",
+   "question": "when did the wright brothers created their first plane?",
+   "gold_answers": [
+    "1900 Wright Glider"
+   ]
+  },
+  {
+   "id": "web_questions-test-1972",
+   "question": "where did john franklin live?",
+   "gold_answers": [
+    "Blue Island"
+   ]
+  },
+  {
+   "id": "web_questions-test-1689",
+   "question": "what countries does the arctic circle run through?",
+   "gold_answers": [
+    "North Greenland"
+   ]
+  },
+  {
+   "id": "web_questions-test-4",
+   "question": "what happened after mr. sugihara died?",
+   "gold_answers": [
+    "Yaotsu"
+   ]
+  },
+  {
+   "id": "web_questions-test-1896",
+   "question": "what form of government does the united states have?",
+   "gold_answers": [
+    "Presidential system",
+    "Federal republic",
+    "Representative democracy",
+    "Two-party system",
+    "Constitutional republic",
+    "Republic"
+   ]
+  },
+  {
+   "id": "web_questions-test-1235",
+   "question": "what was sir isaac newton's inventions?",
+   "gold_answers": [
+    "Reflecting telescope"
+   ]
+  },
+  {
+   "id": "web_questions-test-187",
+   "question": "what did stephen hawking study?",
+   "gold_answers": [
+    "Physics"
+   ]
+  },
+  {
+   "id": "web_questions-test-1220",
+   "question": "what has shannen doherty played in?",
+   "gold_answers": [
+    "Girls Just Want to Have Fun",
+    "A Burning Passion: The Margaret Mitchell Story",
+    "Category 7: The End of the World",
+    "Freeze Frame",
+    "Christmas Caper",
+    "Burning Palms",
+    "Another Day",
+    "Blindfold: Acts of Obsession",
+    "Almost Dead",
+    "Friends 'Til the End"
+   ]
+  },
+  {
+   "id": "web_questions-test-1909",
+   "question": "what is spoken in czech republic?",
+   "gold_answers": [
+    "Greek Language",
+    "Ukrainian Language",
+    "Croatian language",
+    "Serbian language",
+    "Hungarian language",
+    "Bulgarian Language",
+    "Czech Language",
+    "German Language",
+    "Romani language",
+    "Slovak Language"
+   ]
+  },
+  {
+   "id": "web_questions-test-1076",
+   "question": "who designed national flag of italy?",
+   "gold_answers": [
+    "Corriere della Sera",
+    "l'Unità",
+    "Il Foglio",
+    "la Repubblica",
+    "Il Messaggero",
+    "La Domenica del Corriere",
+    "La Stampa",
+    "Avanti!",
+    "La Gazzetta dello Sport",
+    "Liberazione"
+   ]
+  },
+  {
+   "id": "web_questions-test-782",
+   "question": "what countries does nafta include?",
+   "gold_answers": [
+    "Canada",
+    "United States of America",
+    "Mexico"
+   ]
+  },
+  {
+   "id": "web_questions-test-1521",
+   "question": "what disease did anne frank die of?",
+   "gold_answers": [
+    "Typhus"
+   ]
+  },
+  {
+   "id": "web_questions-test-1247",
+   "question": "who is angelina jolie?",
+   "gold_answers": [
+    "Actor"
+   ]
+  },
+  {
+   "id": "web_questions-test-998",
+   "question": "when was the last time knicks won the championship?",
+   "gold_answers": [
+    "1973 NBA Finals"
+   ]
+  },
+  {
+   "id": "web_questions-test-870",
+   "question": "where does the celtics practice?",
+   "gold_answers": [
+    "TD Bank Garden"
+   ]
+  },
+  {
+   "id": "web_questions-test-695",
+   "question": "what role did paul mccartney play in the beatles?",
+   "gold_answers": [
+    "Backing vocalist",
+    "bass",
+    "Lead vocalist"
+   ]
+  },
+  {
+   "id": "web_questions-test-1426",
+   "question": "where is ibrahim afellay from?",
+   "gold_answers": [
+    "Utrecht"
+   ]
+  },
+  {
+   "id": "web_questions-test-2021",
+   "question": "what influenced john steinbeck to start writing?",
+   "gold_answers": [
+    "William Faulkner",
+    "Robert Burns",
+    "Sherwood Anderson",
+    "Thomas Malory"
+   ]
+  },
+  {
+   "id": "web_questions-test-1314",
+   "question": "where should a family stay in paris?",
+   "gold_answers": [
+    "Hôtel Ritz Paris",
+    "Hôtel de Crillon"
+   ]
+  },
+  {
+   "id": "web_questions-test-1887",
+   "question": "what is the name of the currency used in switzerland?",
+   "gold_answers": [
+    "Swiss franc"
+   ]
+  },
+  {
+   "id": "web_questions-test-904",
+   "question": "what state is barack obama from?",
+   "gold_answers": [
+    "Hawaii"
+   ]
+  },
+  {
+   "id": "web_questions-test-191",
+   "question": "where did drew brees go to college wikianswers?",
+   "gold_answers": [
+    "Purdue University"
+   ]
+  },
+  {
+   "id": "web_questions-test-1696",
+   "question": "what did ferdinand magellan do?",
+   "gold_answers": [
+    "Navigator",
+    "Explorer"
+   ]
+  },
+  {
+   "id": "web_questions-test-914",
+   "question": "what countries are in the uk yahoo?",
+   "gold_answers": [
+    "Scotland",
+    "England",
+    "Wales",
+    "Northern Ireland"
+   ]
+  },
+  {
+   "id": "web_questions-test-1321",
+   "question": "where did the gallipoli war take place?",
+   "gold_answers": [
+    "Gallipoli"
+   ]
+  },
+  {
+   "id": "web_questions-test-1565",
+   "question": "where does houston dynamo play?",
+   "gold_answers": [
+    "Houston"
+   ]
+  },
+  {
+   "id": "web_questions-test-1467",
+   "question": "who did ben franklin marry?",
+   "gold_answers": [
+    "Deborah Read"
+   ]
+  },
+  {
+   "id": "web_questions-test-447",
+   "question": "what did laura ingalls wilder wrote?",
+   "gold_answers": [
+    "On the Banks of Plum Creek",
+    "The Long Winter",
+    "Farmer Boy",
+    "Little House in the Big Woods",
+    "West from Home",
+    "These Happy Golden Years",
+    "The First Four Years",
+    "Little Town on the Prairie",
+    "By the Shores of Silver Lake",
+    "On the Way Home"
+   ]
+  },
+  {
+   "id": "web_questions-test-1069",
+   "question": "what is the name of the currency used in china?",
+   "gold_answers": [
+    "Renminbi"
+   ]
+  },
+  {
+   "id": "web_questions-test-117",
+   "question": "where are yamaha outboard motors manufactured?",
+   "gold_answers": [
+    "Shizuoka Prefecture"
+   ]
+  },
+  {
+   "id": "web_questions-test-1688",
+   "question": "what did bernie mac died of?",
+   "gold_answers": [
+    "Pneumonia"
+   ]
+  },
+  {
+   "id": "web_questions-test-1656",
+   "question": "what are some of leonardo da vinci most famous inventions?",
+   "gold_answers": [
+    "Double hull",
+    "Viola organista"
+   ]
+  },
+  {
+   "id": "web_questions-test-68",
+   "question": "who plays the voice of kitt in knight rider?",
+   "gold_answers": [
+    "William Daniels"
+   ]
+  },
+  {
+   "id": "web_questions-test-448",
+   "question": "what type of government system does italy have?",
+   "gold_answers": [
+    "Constitutional republic",
+    "Parliamentary republic",
+    "Unitary state"
+   ]
+  },
+  {
+   "id": "web_questions-test-1863",
+   "question": "what did nikola tesla invented that is of use today?",
+   "gold_answers": [
+    "Tesla coil"
+   ]
+  },
+  {
+   "id": "web_questions-test-805",
+   "question": "where do john lennon die?",
+   "gold_answers": [
+    "New York City"
+   ]
+  },
+  {
+   "id": "web_questions-test-1124",
+   "question": "who played samantha stephens in bewitched?",
+   "gold_answers": [
+    "Elizabeth Montgomery"
+   ]
+  },
+  {
+   "id": "web_questions-test-901",
+   "question": "who would play luke skywalker?",
+   "gold_answers": [
+    "Mark Hamill"
+   ]
+  },
+  {
+   "id": "web_questions-test-233",
+   "question": "what to see in phoenix arizona?",
+   "gold_answers": [
+    "Grand Canyon",
+    "Phoenix Mountain Preserve",
+    "Phoenix Art Museum",
+    "Desert Botanical Garden",
+    "Heard Museum",
+    "Musical Instrument Museum",
+    "Arizona Science Center",
+    "Ro Ho En",
+    "Mesa Arts Center",
+    "Pueblo Grande Ruin"
+   ]
+  },
+  {
+   "id": "web_questions-test-1266",
+   "question": "what did romo do?",
+   "gold_answers": [
+    "Baseball player"
+   ]
+  },
+  {
+   "id": "web_questions-test-164",
+   "question": "what did stephen hawking become famous for?",
+   "gold_answers": [
+    "Author",
+    "Mathematician",
+    "Professor",
+    "Writer",
+    "Cosmologist",
+    "Physicist",
+    "Actor",
+    "Astronomer",
+    "Scientist",
+    "Science writer"
+   ]
+  },
+  {
+   "id": "web_questions-test-903",
+   "question": "where turkish people originate?",
+   "gold_answers": [
+    "Turkey",
+    "Republic of Macedonia",
+    "Austria",
+    "Cyprus",
+    "Republic of Kosovo"
+   ]
+  },
+  {
+   "id": "web_questions-test-1974",
+   "question": "what was tycho brahe theory?",
+   "gold_answers": [
+    "Brahe's astronomical investigations began to suggest that the existing literature on the solar system was inaccurate."
+   ]
+  },
+  {
+   "id": "web_questions-test-891",
+   "question": "who was the leader of the first communist party of china?",
+   "gold_answers": [
+    "Chen Duxiu"
+   ]
+  },
+  {
+   "id": "web_questions-test-629",
+   "question": "what company does nike own?",
+   "gold_answers": [
+    "Converse",
+    "Hurley International"
+   ]
+  },
+  {
+   "id": "web_questions-test-1367",
+   "question": "where is glastonbury england?",
+   "gold_answers": [
+    "United Kingdom",
+    "Mendip"
+   ]
+  },
+  {
+   "id": "web_questions-test-1244",
+   "question": "who was sir walter raleigh and what did he do?",
+   "gold_answers": [
+    "Poet",
+    "Courtier",
+    "Sailor",
+    "Writer",
+    "Soldier"
+   ]
+  },
+  {
+   "id": "web_questions-test-1258",
+   "question": "when will the world end mayans?",
+   "gold_answers": [
+    "2012"
+   ]
+  },
+  {
+   "id": "web_questions-test-132",
+   "question": "who is michael j fox wife?",
+   "gold_answers": [
+    "Tracy Pollan"
+   ]
+  },
+  {
+   "id": "web_questions-test-633",
+   "question": "what is claire danes famous for?",
+   "gold_answers": [
+    "Actor"
+   ]
+  },
+  {
+   "id": "web_questions-test-1631",
+   "question": "who is the texas state senator?",
+   "gold_answers": [
+    "Kay Bailey Hutchison"
+   ]
+  },
+  {
+   "id": "web_questions-test-1430",
+   "question": "what do they think happened to natalee holloway?",
+   "gold_answers": [
+    "Aruba: The Tragic Untold Story of Natalee Holloway and Corruption in Paradise"
+   ]
+  },
+  {
+   "id": "web_questions-test-184",
+   "question": "what state does romney live in?",
+   "gold_answers": [
+    "Massachusetts"
+   ]
+  },
+  {
+   "id": "web_questions-test-550",
+   "question": "what is ryan seacrest radio show?",
+   "gold_answers": [
+    "On Air with Ryan Seacrest",
+    "American Top 40"
+   ]
+  },
+  {
+   "id": "web_questions-test-1134",
+   "question": "what type of drugs did whitney houston?",
+   "gold_answers": [
+    "Cocaine overdose"
+   ]
+  },
+  {
+   "id": "web_questions-test-1930",
+   "question": "what is newcastle metro?",
+   "gold_answers": [
+    "Tyne and Wear"
+   ]
+  },
+  {
+   "id": "web_questions-test-1308",
+   "question": "what college did jrr tolkien go to?",
+   "gold_answers": [
+    "Exeter College, Oxford"
+   ]
+  },
+  {
+   "id": "web_questions-test-766",
+   "question": "what is malaysian currency?",
+   "gold_answers": [
+    "Malaysian ringgit"
+   ]
+  },
+  {
+   "id": "web_questions-test-31",
+   "question": "where did andy murray started playing tennis?",
+   "gold_answers": [
+    "United Kingdom"
+   ]
+  },
+  {
+   "id": "web_questions-test-1793",
+   "question": "where does marta play soccer?",
+   "gold_answers": [
+    "Umeå IK"
+   ]
+  },
+  {
+   "id": "web_questions-test-91",
+   "question": "what is the name of the san francisco newspaper?",
+   "gold_answers": [
+    "The San Francisco Examiner",
+    "California Star",
+    "San Francisco Bay Guardian",
+    "San Francisco Business Times",
+    "San Francisco Bay Times",
+    "San Francisco Chronicle",
+    "Bay Area Reporter",
+    "Sing Tao Daily",
+    "AsianWeek",
+    "San Francisco Call"
+   ]
+  },
+  {
+   "id": "web_questions-test-867",
+   "question": "what else has jennifer lawrence played in?",
+   "gold_answers": [
+    "The Poker House",
+    "The Hunger Games",
+    "Garden Party",
+    "The Burning Plain",
+    "Like Crazy",
+    "Winter’s Bone",
+    "The Beaver",
+    "X-Men: First Class",
+    "Devil You Know",
+    "House at the End of the Street"
+   ]
+  },
+  {
+   "id": "web_questions-test-865",
+   "question": "what to do for fun in houston?",
+   "gold_answers": [
+    "George R. Brown Convention Center",
+    "Sam Houston Race Park",
+    "Rothko Chapel",
+    "Kemah Boardwalk",
+    "Space Center Houston",
+    "Downtown Aquarium, Houston",
+    "Hanna–Barbera Land",
+    "Bayou Bend",
+    "SplashTown Houston",
+    "Houston Zoo"
+   ]
+  },
+  {
+   "id": "web_questions-test-881",
+   "question": "what movies does nick cannon play in?",
+   "gold_answers": [
+    "A Very School Gyrls Holla-Day",
+    "Bobby",
+    "Day of the Dead",
+    "Even Money",
+    "Goal II: Living the Dream",
+    "American Son",
+    "Weapons",
+    "Ball Don't Lie",
+    "The Killing Room",
+    "Monster House"
+   ]
+  },
+  {
+   "id": "web_questions-test-121",
+   "question": "what team did david beckham play for in 2011?",
+   "gold_answers": [
+    "LA Galaxy"
+   ]
+  },
+  {
+   "id": "web_questions-test-1744",
+   "question": "what team does josh hamilton play for?",
+   "gold_answers": [
+    "Texas Rangers",
+    "Los Angeles Angels of Anaheim"
+   ]
+  },
+  {
+   "id": "web_questions-test-676",
+   "question": "what did the akkadian empire include?",
+   "gold_answers": [
+    "Babylonia",
+    "Assyria"
+   ]
+  },
+  {
+   "id": "web_questions-test-1508",
+   "question": "when did bill clinton go to college?",
+   "gold_answers": [
+    "University College, Oxford",
+    "Ramble Elementary",
+    "Yale Law School",
+    "Hot Springs High School",
+    "Georgetown University Law Center",
+    "Edmund A. Walsh School of Foreign Service",
+    "St. John's Catholic Elementary School"
+   ]
+  },
+  {
+   "id": "web_questions-test-1287",
+   "question": "what is the state motto of ohio?",
+   "gold_answers": [
+    "With God, all things are possible"
+   ]
+  },
+  {
+   "id": "web_questions-test-972",
+   "question": "what team did jackie robinson?",
+   "gold_answers": [
+    "Montreal Royals",
+    "Kansas City Monarchs",
+    "Los Angeles Bulldogs",
+    "Brooklyn Dodgers",
+    "UCLA Bruins football"
+   ]
+  },
+  {
+   "id": "web_questions-test-1777",
+   "question": "what is rihanna mum called?",
+   "gold_answers": [
+    "Monica Braithwaite"
+   ]
+  },
+  {
+   "id": "web_questions-test-5",
+   "question": "who did mozart write his four horn concertos for?",
+   "gold_answers": [
+    "wolfgang amadeus mozart used story by pierre beaumarchais"
+   ]
+  },
+  {
+   "id": "web_questions-test-472",
+   "question": "what team did ronaldo play for in 2003?",
+   "gold_answers": [
+    "Real Madrid C.F."
+   ]
+  },
+  {
+   "id": "web_questions-test-1571",
+   "question": "what is sir isaac newton theory?",
+   "gold_answers": [
+    "Newton's laws of motion"
+   ]
+  },
+  {
+   "id": "web_questions-test-1714",
+   "question": "who is vancouver canucks coach?",
+   "gold_answers": [
+    "Alain Vigneault"
+   ]
+  },
+  {
+   "id": "web_questions-test-222",
+   "question": "where is the seychelles on world map?",
+   "gold_answers": [
+    "Africa"
+   ]
+  },
+  {
+   "id": "web_questions-test-1639",
+   "question": "where did frank baum die?",
+   "gold_answers": [
+    "Hollywood"
+   ]
+  },
+  {
+   "id": "web_questions-test-1597",
+   "question": "what kind of products does nike sell?",
+   "gold_answers": [
+    "Athletic Shoes & Apparel"
+   ]
+  },
+  {
+   "id": "web_questions-test-875",
+   "question": "where did hugo chavez go to school?",
+   "gold_answers": [
+    "Daniel Florencio O'Leary School",
+    "Universidad Simón Bolívar",
+    "Experimental Security University",
+    "Julian Pino School",
+    "Military academy of Venezuela"
+   ]
+  }
+ ]
+}

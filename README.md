@@ -42,6 +42,12 @@ from huggingface_hub import login; login()        # optional: paste a Read token
 
 Useful flags: `--phase greedy|sample|merge|all`, `--dataset <name>|all`, `--split train|val|test|all`, `--limit N`.
 
+## In-domain test split
+
+`{triviaqa,nq_open,web_questions}_test` (300 each) were added with `scripts/make_splits.py --add-missing`, from
+questions no other split uses. Generate them with `colab_indomain_test.ipynb`. Like the other test files, score
+them only after probe settings are frozen; `val` is for choosing the layer and C.
+
 ## Notes
 
 - **fp16**: the T4 has no bfloat16. Keep `float16` on any GPU so all outputs are numerically consistent.

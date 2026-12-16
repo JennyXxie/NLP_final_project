@@ -1,0 +1,2349 @@
+{
+ "dataset": "nq_open",
+ "split": "test",
+ "n": 300,
+ "seed": 42,
+ "source": {
+  "hf_id": "google-research-datasets/nq_open",
+  "hf_config": null,
+  "hf_split": "validation",
+  "revision": "5dd9790a83002ad084ddeb7c420dc716852c6f28"
+ },
+ "items": [
+  {
+   "id": "nq_open-validation-2013",
+   "question": "what was the city of beijing previously known as",
+   "gold_answers": [
+    "Peking"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1697",
+   "question": "when was the last person executed in florida",
+   "gold_answers": [
+    "Eric Scott Branch",
+    "February 22, 2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1447",
+   "question": "when is the last time wisconsin missed the ncaa tournament",
+   "gold_answers": [
+    "1997–98"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2156",
+   "question": "who sings the theme song for degrassi the next generation",
+   "gold_answers": [
+    "Jakalope",
+    "The Degrassi Junior Strings"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1248",
+   "question": "who is the writer of 50 shades of grey",
+   "gold_answers": [
+    "Erika Mitchell Leonard",
+    "E. L. James"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2664",
+   "question": "who cooks for the president of the united states",
+   "gold_answers": [
+    "Cristeta Comerford",
+    "White House Executive Chef",
+    "The White House Executive Chef"
+   ]
+  },
+  {
+   "id": "nq_open-validation-877",
+   "question": "who sang i want to be bobbys girl",
+   "gold_answers": [
+    "Marcie Blane"
+   ]
+  },
+  {
+   "id": "nq_open-validation-196",
+   "question": "chief ministers of tamil nadu mentioned on wikipedia",
+   "gold_answers": [
+    "Ramakrishna Ranga Rao",
+    "Tanguturi Prakasam",
+    "P. Subbarayan",
+    "M. G. Ramachandran",
+    "Janaki Ramachandran",
+    "P. T. Rajan",
+    "J. Jayalalithaa",
+    "M. Karunanidhi",
+    "A. Subbarayalu Reddiar",
+    "C. N. Annadurai",
+    "P. S. Kumaraswamy Raja",
+    "K. Palaniswami",
+    "O. Panneerselvam",
+    "V.R. Nedunchezhiyan",
+    "Raja of Panagal",
+    "O. P. Ramaswamy Reddiyar",
+    "Kurma Venkata Reddy Naidu",
+    "B. Munuswamy Naidu",
+    "C. Rajagopalachari"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1263",
+   "question": "anastomosis between the epididymis and the vas deferens",
+   "gold_answers": [
+    "Vasoepididymostomy"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3497",
+   "question": "where are they building the new raiders stadium",
+   "gold_answers": [
+    "Paradise, Nevada",
+    "in Paradise, Nevada"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1879",
+   "question": "suffix applied to the end of the name of enzymes",
+   "gold_answers": [
+    "-ase"
+   ]
+  },
+  {
+   "id": "nq_open-validation-898",
+   "question": "who plays young agent o in mib 3",
+   "gold_answers": [
+    "Alice Eve"
+   ]
+  },
+  {
+   "id": "nq_open-validation-836",
+   "question": "where was the outlaw of josey wales filmed",
+   "gold_answers": [
+    "Kanab, Utah",
+    "Lake Powell",
+    "Wyoming",
+    "Utah",
+    "Oroville, California",
+    "Arizona"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1240",
+   "question": "what year is the deer hunter set in",
+   "gold_answers": [
+    "late 1967",
+    "1967"
+   ]
+  },
+  {
+   "id": "nq_open-validation-34",
+   "question": "who developed the concept of total quality management",
+   "gold_answers": [
+    "W. Edwards Deming"
+   ]
+  },
+  {
+   "id": "nq_open-validation-89",
+   "question": "who is playing the halftime show at super bowl 2016",
+   "gold_answers": [
+    "Beyoncé",
+    "Coldplay",
+    "Bruno Mars"
+   ]
+  },
+  {
+   "id": "nq_open-validation-13",
+   "question": "who was the actor that played ben stone on law and order",
+   "gold_answers": [
+    "Michael Moriarty"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2016",
+   "question": "who does the voice of the gorilla in the movie sing",
+   "gold_answers": [
+    "Taron Egerton"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2072",
+   "question": "when does star trek discovery season 1 end",
+   "gold_answers": [
+    "February 11, 2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-775",
+   "question": "who unveiled the new coat of arms on 27 april 2000",
+   "gold_answers": [
+    "South Africa"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3296",
+   "question": "where did they film the show the crossing",
+   "gold_answers": [
+    "British Columbia, Canada"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1921",
+   "question": "where does the optic nerve cross the midline ​",
+   "gold_answers": [
+    "optic chiasm"
+   ]
+  },
+  {
+   "id": "nq_open-validation-100",
+   "question": "who has won the most games in nfl 2017",
+   "gold_answers": [
+    "Dallas Cowboys"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1892",
+   "question": "who is recognized as the founder of islam",
+   "gold_answers": [
+    "the Islamic prophet Muhammad",
+    "Muhammad"
+   ]
+  },
+  {
+   "id": "nq_open-validation-676",
+   "question": "who built pedestrian bridge at florida international university",
+   "gold_answers": [
+    "Munilla Construction Management",
+    "FIGG Bridge Engineers"
+   ]
+  },
+  {
+   "id": "nq_open-validation-979",
+   "question": "who designed the garden city of new earswick",
+   "gold_answers": [
+    "planner Raymond Unwin",
+    "architect Barry Parker",
+    "Raymond Unwin"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1001",
+   "question": "who was the last nba player to get drafted out of high school",
+   "gold_answers": [
+    "Thon Maker"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1683",
+   "question": "who came up with popcorn at the movies",
+   "gold_answers": [
+    "Glen W. Dickson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2722",
+   "question": "who has won the most world series in baseball",
+   "gold_answers": [
+    "the New York Yankees",
+    "New York Yankees"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3106",
+   "question": "the art and science of making objects from clay is called",
+   "gold_answers": [
+    "Ceramic art",
+    "Ceramic"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3409",
+   "question": "who starred in the movie romancing the stone",
+   "gold_answers": [
+    "Manuel Ojeda",
+    "Alfonso Arau",
+    "Kathleen Turner",
+    "Michael Douglas",
+    "Danny DeVito"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1184",
+   "question": "where does the sweetness of fruit come from",
+   "gold_answers": [
+    "Fructose, or fruit sugar",
+    "Fructose"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1659",
+   "question": "what is the main source of nutrients in an estuary",
+   "gold_answers": [
+    "sea water",
+    "fresh water",
+    "detritus"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2680",
+   "question": "which mode is used for short wave broadcast service",
+   "gold_answers": [
+    "Olivia",
+    "MFSK"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2675",
+   "question": "who is the actor that plays ducky on ncis",
+   "gold_answers": [
+    "David McCallum"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2571",
+   "question": "when did the movie peter pan come out",
+   "gold_answers": [
+    "2003",
+    "25 December 2003"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2332",
+   "question": "role of malonyl coa in fatty acid synthesis",
+   "gold_answers": [
+    "chain elongation"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1539",
+   "question": "who in germany signed the treaty of versailles",
+   "gold_answers": [
+    "Gustav Bauer",
+    "colonial minister Johannes Bell",
+    "Foreign minister Hermann Müller"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3042",
+   "question": "who is the originator of the plan-do-check-act model of performance improvement",
+   "gold_answers": [
+    "W. Edwards Deming"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2298",
+   "question": "when did colour tv come out in uk",
+   "gold_answers": [
+    "July 1, 1967",
+    "1967/1969/1976",
+    "1967"
+   ]
+  },
+  {
+   "id": "nq_open-validation-157",
+   "question": "when did the rational dress society begin to work",
+   "gold_answers": [
+    "1881"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1952",
+   "question": "who devised the fingerprint classification still used today in europe and the us",
+   "gold_answers": [
+    "Hem Chandra Bose",
+    "Azizul Haque",
+    "Sir Edward Henry"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3502",
+   "question": "new anime from the creators of attack on titan",
+   "gold_answers": [
+    "Vinland Saga"
+   ]
+  },
+  {
+   "id": "nq_open-validation-424",
+   "question": "during the first world war against which country germany did not fight",
+   "gold_answers": [
+    "Austria-Hungary"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2800",
+   "question": "who plays jack skellington in nightmare before christmas",
+   "gold_answers": [
+    "Danny Elfman",
+    "Chris Sarandon"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1201",
+   "question": "how many inches is the iphone 5s screen",
+   "gold_answers": [
+    "4 in",
+    "4-inch screen size"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2866",
+   "question": "what us state forms the western boundary of montana",
+   "gold_answers": [
+    "Idaho"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3339",
+   "question": "where do red ear slider turtles lay eggs",
+   "gold_answers": [
+    "a hole"
+   ]
+  },
+  {
+   "id": "nq_open-validation-42",
+   "question": "who is the coach for the ottawa senators",
+   "gold_answers": [
+    "Guy Boucher"
+   ]
+  },
+  {
+   "id": "nq_open-validation-200",
+   "question": "where is simple squamous epithelium found in the body",
+   "gold_answers": [
+    "alveoli",
+    "outer layer of skin",
+    "capillaries",
+    "glomeruli"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3069",
+   "question": "who played michael jackson in jackson 5 movie",
+   "gold_answers": [
+    "Alex Burrall",
+    "Abolade David Olatunde",
+    "Wylie Draper",
+    "Jason Weaver"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3373",
+   "question": "which body part(s) occupy the greatest portion of the primary motor cortex",
+   "gold_answers": [
+    "face",
+    "the human hands"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3391",
+   "question": "where do the astros play for spring training",
+   "gold_answers": [
+    "Osceola County Stadium",
+    "West Palm Beach"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2451",
+   "question": "glycogen and amylopectin are long chains of which simple sugar(s)",
+   "gold_answers": [
+    "glucose"
+   ]
+  },
+  {
+   "id": "nq_open-validation-934",
+   "question": "what kind of metric system does the us use",
+   "gold_answers": [
+    "international units",
+    "United States customary units"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1038",
+   "question": "who sang what are we doing in love",
+   "gold_answers": [
+    "Dottie West",
+    "Kenny Rogers"
+   ]
+  },
+  {
+   "id": "nq_open-validation-720",
+   "question": "who sang national anthem at the super bowl",
+   "gold_answers": [
+    "Pink"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2533",
+   "question": "where is the light between two oceans filmed",
+   "gold_answers": [
+    "Australia",
+    "New Zealand"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1670",
+   "question": "who won french open 2017 tennis tournament in men's double category",
+   "gold_answers": [
+    "Ryan Harrison",
+    "Michael Venus"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1804",
+   "question": "who are the two teams in super bowl 2018",
+   "gold_answers": [
+    "New England Patriots",
+    "Philadelphia Eagles"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1839",
+   "question": "premier league players to score 5 goals in one game",
+   "gold_answers": [
+    "Alan Shearer",
+    "Andy Cole",
+    "Jermain Defoe",
+    "Sergio Agüero",
+    "Dimitar Berbatov"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3220",
+   "question": "who was the successful commanding general of the northern forces in the civil war",
+   "gold_answers": [
+    "George B. McClellan"
+   ]
+  },
+  {
+   "id": "nq_open-validation-618",
+   "question": "what is the final season of downton abbey",
+   "gold_answers": [
+    "the sixth",
+    "sixth",
+    "six",
+    "the sixth series",
+    "Six"
+   ]
+  },
+  {
+   "id": "nq_open-validation-606",
+   "question": "who does marge's voice on the simpsons",
+   "gold_answers": [
+    "Julie Deborah Kavner"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2346",
+   "question": "when does the eclipse end in the us",
+   "gold_answers": [
+    "2:44 p.m. EDT"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2331",
+   "question": "what year did seven nation army come out",
+   "gold_answers": [
+    "2003",
+    "March 2003"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1842",
+   "question": "when was penicillin first introduced to the public",
+   "gold_answers": [
+    "After World War II",
+    "1942"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1104",
+   "question": "when did sweet caroline start at red sox games",
+   "gold_answers": [
+    "1997",
+    "at least 1997"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1553",
+   "question": "in texas how is the commissioner of insurance placed in office",
+   "gold_answers": [
+    "Appointed"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1721",
+   "question": "when did the philadelphia eagles play in the super bowl last",
+   "gold_answers": [
+    "Super Bowl LII"
+   ]
+  },
+  {
+   "id": "nq_open-validation-884",
+   "question": "which is the site of the light dependent reactions of photosynthesis",
+   "gold_answers": [
+    "thylakoid membranes",
+    "the thylakoid membranes"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1095",
+   "question": "when was the movie cool hand luke made",
+   "gold_answers": [
+    "1967"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1631",
+   "question": "how do you say zest for life in french",
+   "gold_answers": [
+    "Joie de vivre"
+   ]
+  },
+  {
+   "id": "nq_open-validation-303",
+   "question": "when was as you like it first performed",
+   "gold_answers": [
+    "1603"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3487",
+   "question": "when did the black death end in england",
+   "gold_answers": [
+    "December 1349"
+   ]
+  },
+  {
+   "id": "nq_open-validation-408",
+   "question": "what are the main sources of economic growth in the us currently",
+   "gold_answers": [
+    "pharmaceuticals",
+    "heavy machinery",
+    "telecommunications",
+    "aircraft"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2677",
+   "question": "what breed of cat has spots and stripes",
+   "gold_answers": [
+    "tabby"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3264",
+   "question": "who is the premier of northern cape 2018",
+   "gold_answers": [
+    "Sylvia Lucas"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3219",
+   "question": "who played mrs. trumbull on i love lucy",
+   "gold_answers": [
+    "Mary Elizabeth Patterson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2316",
+   "question": "where does the movie mothers day take place",
+   "gold_answers": [
+    "Atlanta",
+    "Atlanta, Georgia"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1168",
+   "question": "how many episodes in season 4 of last ship",
+   "gold_answers": [
+    "10"
+   ]
+  },
+  {
+   "id": "nq_open-validation-659",
+   "question": "when will the 2018 oscar nominations be announced",
+   "gold_answers": [
+    "January 23, 2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-563",
+   "question": "when did fender start making amps in mexico",
+   "gold_answers": [
+    "1996"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2861",
+   "question": "who shot first in the shot heard around the world",
+   "gold_answers": [
+    "Americans acting under orders"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1696",
+   "question": "india south africa test series 2018 highest runs",
+   "gold_answers": [
+    "286",
+    "AB de Villiers"
+   ]
+  },
+  {
+   "id": "nq_open-validation-801",
+   "question": "who played tibbs on in the heat of the night",
+   "gold_answers": [
+    "Howard Ellsworth Rollins Jr."
+   ]
+  },
+  {
+   "id": "nq_open-validation-179",
+   "question": "where do they put the tomb vampires in order to burn them during founders day",
+   "gold_answers": [
+    "the Gilbert building"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2796",
+   "question": "who sang on the back in black album",
+   "gold_answers": [
+    "Brian Johnson",
+    "Malcolm Young",
+    "Cliff Williams"
+   ]
+  },
+  {
+   "id": "nq_open-validation-131",
+   "question": "what type of economic system was utilized in the soviet union",
+   "gold_answers": [
+    "communism",
+    "state ownership"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1317",
+   "question": "what does zonia receive from reuben in the play",
+   "gold_answers": [
+    "kiss"
+   ]
+  },
+  {
+   "id": "nq_open-validation-968",
+   "question": "where does the pulmonary trunk receive blood from",
+   "gold_answers": [
+    "the right ventricle",
+    "from the heart",
+    "the heart"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2497",
+   "question": "what was the code name of the us program to develop an atomic bomb",
+   "gold_answers": [
+    "Manhattan",
+    "Development of Substitute Materials",
+    "The Manhattan Project"
+   ]
+  },
+  {
+   "id": "nq_open-validation-243",
+   "question": "a single period of precession of earth's axis is completed in about",
+   "gold_answers": [
+    "approximately 26,000 years",
+    "26,000 years"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2541",
+   "question": "who played the music producer in pitch perfect 2",
+   "gold_answers": [
+    "Keegan-Michael Key"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3531",
+   "question": "when did god save the queen became the national anthem",
+   "gold_answers": [
+    "in the 1780s and 1790s",
+    "After the Battle of Culloden"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1572",
+   "question": "who has won more national championships michigan or ohio state",
+   "gold_answers": [
+    "Michigan"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1140",
+   "question": "who plays sven in the santa clarita diet",
+   "gold_answers": [
+    "Leo Howard"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3598",
+   "question": "who came up with the initial concept of protons and neutrons",
+   "gold_answers": [
+    "Dmitri Ivanenko",
+    "Werner Heisenberg"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2944",
+   "question": "word that means separation of church and state",
+   "gold_answers": [
+    "separationism"
+   ]
+  },
+  {
+   "id": "nq_open-validation-537",
+   "question": "how many kilometers of great wall of china",
+   "gold_answers": [
+    "8,850 km",
+    "21,196 km"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1477",
+   "question": "the heart muscle is stimulated to contract by electrical impulses which are generated where",
+   "gold_answers": [
+    "the sinoatrial node"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1354",
+   "question": "what is the year round weather in dubai",
+   "gold_answers": [
+    "tropical desert climate"
+   ]
+  },
+  {
+   "id": "nq_open-validation-50",
+   "question": "what is the meaning of veronica in english",
+   "gold_answers": [
+    "she who brings victory"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1877",
+   "question": "who is the original singer of you re going to love me",
+   "gold_answers": [
+    "Jennifer Holliday"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1036",
+   "question": "how many times has south korea held the winter olympics",
+   "gold_answers": [
+    "two"
+   ]
+  },
+  {
+   "id": "nq_open-validation-932",
+   "question": "what is the coldest it has ever been in antarctica",
+   "gold_answers": [
+    "−128.6 °F"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2327",
+   "question": "what are some elements that are similar to silver",
+   "gold_answers": [
+    "Roentgenium (Rg)",
+    "copper (Cu)",
+    "gold (Au)"
+   ]
+  },
+  {
+   "id": "nq_open-validation-423",
+   "question": "where was the first colony in north america located",
+   "gold_answers": [
+    "Virginia"
+   ]
+  },
+  {
+   "id": "nq_open-validation-824",
+   "question": "how long prime minister stay in office canada",
+   "gold_answers": [
+    "four years"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3032",
+   "question": "who was involved in the mapp vs ohio case",
+   "gold_answers": [
+    "Dollree Mapp"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3063",
+   "question": "who plays lady talisa in game of thrones",
+   "gold_answers": [
+    "Oona Castilla Chaplin",
+    "Oona Chaplin"
+   ]
+  },
+  {
+   "id": "nq_open-validation-804",
+   "question": "where did the name huey helicopter come from",
+   "gold_answers": [
+    "originally designated HU-1"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3490",
+   "question": "christmas though a christian holiday began as a celebration of",
+   "gold_answers": [
+    "the winter solstice"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3456",
+   "question": "when did somewhere over the rainbow come out",
+   "gold_answers": [
+    "1939"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1217",
+   "question": "who expanded the palace of versailles to its present size",
+   "gold_answers": [
+    "Louis XIV",
+    "Louis XV"
+   ]
+  },
+  {
+   "id": "nq_open-validation-142",
+   "question": "when's the last time army won the army navy game",
+   "gold_answers": [
+    "2017",
+    "Army"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3366",
+   "question": "who coined the phrase let them eat cake",
+   "gold_answers": [
+    "Jean-Jacques Rousseau"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1435",
+   "question": "who plays emma in air bud world pup",
+   "gold_answers": [
+    "Brittany Paige Bouck"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2723",
+   "question": "towns on the border of texas and oklahoma",
+   "gold_answers": [
+    "Texhoma"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1329",
+   "question": "who presides over the highest criminal court in a district",
+   "gold_answers": [
+    "District Judge"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1385",
+   "question": "who were the nationalist in the spanish civil war",
+   "gold_answers": [
+    "the CEDA",
+    "the Falange"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3248",
+   "question": "when will notre dame played michigan state again",
+   "gold_answers": [
+    "2026"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2509",
+   "question": "describe the various uses of forests to human beings",
+   "gold_answers": [
+    "a source of lumber",
+    "acting as a carbon sink",
+    "aiding in regulating climate,",
+    "recreational areas",
+    "purifying water",
+    "serving as a genetic reserve"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2301",
+   "question": "panic at the disco la devotee video cast",
+   "gold_answers": [
+    "Noah Schnapp"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3357",
+   "question": "who won entertainer of the year country music awards",
+   "gold_answers": [
+    "Garth Brooks"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1307",
+   "question": "who said i'll gladly pay you tuesday",
+   "gold_answers": [
+    "Wimpy"
+   ]
+  },
+  {
+   "id": "nq_open-validation-15",
+   "question": "who plays gram on the young and the restless",
+   "gold_answers": [
+    "Max Shippee"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2229",
+   "question": "what is the largest bill in american money",
+   "gold_answers": [
+    "$100"
+   ]
+  },
+  {
+   "id": "nq_open-validation-47",
+   "question": "when was the last time oklahoma won a national championship in football",
+   "gold_answers": [
+    "2003",
+    "2000"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1358",
+   "question": "who was named african footballer of the year 2014",
+   "gold_answers": [
+    "Yaya Touré"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3108",
+   "question": "communities of similar organisms found in a particular environment are called",
+   "gold_answers": [
+    "species",
+    "habitat"
+   ]
+  },
+  {
+   "id": "nq_open-validation-210",
+   "question": "who is the first president to be impeached",
+   "gold_answers": [
+    "Andrew Johnson",
+    "Johnson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1183",
+   "question": "how many seasons of johnny bravo are there",
+   "gold_answers": [
+    "four"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3608",
+   "question": "what domain has more individuals than all other domains combined do",
+   "gold_answers": [
+    "the com TLD"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1746",
+   "question": "when was the national flag of india adopted",
+   "gold_answers": [
+    "15 August 1947",
+    "22 July 1947"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2554",
+   "question": "who sings the wizards of waverly place theme song",
+   "gold_answers": [
+    "Selena Gomez"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2625",
+   "question": "who plays poppy in the beat goes on",
+   "gold_answers": [
+    "Amanda Leighton"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3229",
+   "question": "what was the purpose of the mall of america",
+   "gold_answers": [
+    "shopping"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2657",
+   "question": "which battle ended britain's support for the south",
+   "gold_answers": [
+    "Battle of Antietam",
+    "the Battle of Antietam"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2809",
+   "question": "what is an example of a government monopoly in the united states",
+   "gold_answers": [
+    "West Virginia American Water",
+    "State Bar of Arizona"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3515",
+   "question": "when did the united states acquired puerto rico",
+   "gold_answers": [
+    "1898"
+   ]
+  },
+  {
+   "id": "nq_open-validation-318",
+   "question": "when did canada get rid of the death penalty",
+   "gold_answers": [
+    "July 14, 1976",
+    "1976",
+    "1998"
+   ]
+  },
+  {
+   "id": "nq_open-validation-248",
+   "question": "which country has won maximum number of gold medal in asian game 2014",
+   "gold_answers": [
+    "China"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3417",
+   "question": "who does betty end up with on riverdale",
+   "gold_answers": [
+    "Archie Andrews"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1757",
+   "question": "who do you meet at the gates of heaven",
+   "gold_answers": [
+    "Saint Peter"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1542",
+   "question": "when did american idol end the first time",
+   "gold_answers": [
+    "April 7, 2016"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1776",
+   "question": "who won the american league pennant in 2017",
+   "gold_answers": [
+    "Houston Astros",
+    "the Houston Astros"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1630",
+   "question": "when were the words under god added to the pledge",
+   "gold_answers": [
+    "on Flag Day in 1954",
+    "1954",
+    "Flag Day in 1954"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2964",
+   "question": "what is the most fundamental unit of life according to the cell theory",
+   "gold_answers": [
+    "cells"
+   ]
+  },
+  {
+   "id": "nq_open-validation-843",
+   "question": "who played ashley on the young and the restless",
+   "gold_answers": [
+    "Brenda Epperson",
+    "Shari Shattuck",
+    "Eileen Davidson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-33",
+   "question": "where did the butchers in the slaughterhouse cases live",
+   "gold_answers": [
+    "New Orleans"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1502",
+   "question": "how tall is the tallest building in las vegas",
+   "gold_answers": [
+    "The Drew Las Vegas",
+    "1,149 feet"
+   ]
+  },
+  {
+   "id": "nq_open-validation-496",
+   "question": "when was the last time michigan won the championship",
+   "gold_answers": [
+    "1989"
+   ]
+  },
+  {
+   "id": "nq_open-validation-70",
+   "question": "where does the white witch live in narnia",
+   "gold_answers": [
+    "her castle"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2142",
+   "question": "where was the movie 500 days of summer filmed",
+   "gold_answers": [
+    "Los Angeles"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1680",
+   "question": "when did earth's atmosphere change due to living organisms",
+   "gold_answers": [
+    "around 2.45 billion years ago"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2549",
+   "question": "what is the third season of total drama",
+   "gold_answers": [
+    "World Tour",
+    "Total Drama World Tour"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3535",
+   "question": "who sang on great gig in the sky",
+   "gold_answers": [
+    "Clare Torry",
+    "Pink Floyd"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3345",
+   "question": "where did the crown of thorns starfish come from",
+   "gold_answers": [
+    "Indo-Pacific"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1430",
+   "question": "when does season 8 for blue bloods start",
+   "gold_answers": [
+    "September 29, 2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2823",
+   "question": "mount and blade with fire and sword time period",
+   "gold_answers": [
+    "1648-51"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1984",
+   "question": "what part of dc is howard university in",
+   "gold_answers": [
+    "in northwest Washington",
+    "northwest",
+    "northwest Washington"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2892",
+   "question": "when did south sudan join east african community",
+   "gold_answers": [
+    "April 2016",
+    "2016"
+   ]
+  },
+  {
+   "id": "nq_open-validation-8",
+   "question": "what is the hot coffee mod in san andreas",
+   "gold_answers": [
+    "a normally inaccessible mini-game"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2390",
+   "question": "name the tissue type of the inner most layer of cells",
+   "gold_answers": [
+    "Epithelium"
+   ]
+  },
+  {
+   "id": "nq_open-validation-633",
+   "question": "when do you get your white coat in pharmacy school",
+   "gold_answers": [
+    "before the first year begins"
+   ]
+  },
+  {
+   "id": "nq_open-validation-957",
+   "question": "what is bermuda competing in the winter olympics",
+   "gold_answers": [
+    "Cross-country skiing"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1547",
+   "question": "what is the meaning of auv in cars",
+   "gold_answers": [
+    "action utility vehicles"
+   ]
+  },
+  {
+   "id": "nq_open-validation-165",
+   "question": "who played ice queen in chronicles of narnia",
+   "gold_answers": [
+    "Tilda Swinton",
+    "Laura Brent"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2095",
+   "question": "when do dwight and angela start dating again",
+   "gold_answers": [
+    "In \"A.A.R.M.\"",
+    "Goodbye Toby",
+    "\"Goodbye Toby\""
+   ]
+  },
+  {
+   "id": "nq_open-validation-1098",
+   "question": "the fellowship of the ring director's cut length",
+   "gold_answers": [
+    "228 minutes"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1762",
+   "question": "when does the movie jeepers creepers come out",
+   "gold_answers": [
+    "September 26, 2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1331",
+   "question": "how did early humans make use of stones during the prehistoric period",
+   "gold_answers": [
+    "hunt",
+    "start fires",
+    "bury their dead"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1797",
+   "question": "where was the 2015 rugby union world cup held",
+   "gold_answers": [
+    "England",
+    "Wales"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3472",
+   "question": "when was the time the eagles won the superbowl",
+   "gold_answers": [
+    "2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1969",
+   "question": "what channel is abc on in phoenix arizona",
+   "gold_answers": [
+    "15"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3227",
+   "question": "what is the limit of resolution of the human eye in micrometers",
+   "gold_answers": [
+    "~55-75 micrometers",
+    "~ 0.116 mm"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1003",
+   "question": "when was the last amendment to the constitution passed",
+   "gold_answers": [
+    "May 5, 1992"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3019",
+   "question": "who is credited with developing the geocentric view",
+   "gold_answers": [
+    "Ptolemy"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2529",
+   "question": "who played skeletor in the movie masters of the universe",
+   "gold_answers": [
+    "Frank Langella"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1608",
+   "question": "who played stumpy in the movie rio bravo",
+   "gold_answers": [
+    "Walter Brennan"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1356",
+   "question": "when was where have all the flowers gone written",
+   "gold_answers": [
+    "1955"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3244",
+   "question": "who does the voice of mrs. wolowitz on the big bang theory",
+   "gold_answers": [
+    "Carol Ann Susi"
+   ]
+  },
+  {
+   "id": "nq_open-validation-85",
+   "question": "when did toyota start making cars in the us",
+   "gold_answers": [
+    "by the early 1980s",
+    "1984"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1439",
+   "question": "what is an example of an americanized mexican food created by tex-mex cuisine",
+   "gold_answers": [
+    "fajitas",
+    "nachos",
+    "hard tacos",
+    "chili con carne"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1891",
+   "question": "who is the robot in lost in space 2018",
+   "gold_answers": [
+    "Brian Steele"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2058",
+   "question": "what part of brain is responsible for complex thinking",
+   "gold_answers": [
+    "the frontal lobe"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2309",
+   "question": "when does the 2017 college football season end",
+   "gold_answers": [
+    "December 9, 2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1560",
+   "question": "seven union territories of india and their capital",
+   "gold_answers": [
+    "Chandigarh — Chandigarh",
+    "Daman and Diu — Daman",
+    "Lakshwadweep — Kavaratti",
+    "Puducherry — Pondicherry"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3242",
+   "question": "which country has the smallest population in europe",
+   "gold_answers": [
+    "Vatican City"
+   ]
+  },
+  {
+   "id": "nq_open-validation-309",
+   "question": "when do new episodes of riverdale season 2 come out",
+   "gold_answers": [
+    "February 7, 2018",
+    "April 18, 2018",
+    "October 11, 2017",
+    "TBA",
+    "January 31, 2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1073",
+   "question": "where are the mitochondria located in the sperm",
+   "gold_answers": [
+    "midpiece"
+   ]
+  },
+  {
+   "id": "nq_open-validation-590",
+   "question": "who won first ancient olympic 200 yard race",
+   "gold_answers": [
+    "Coroebus of Elis"
+   ]
+  },
+  {
+   "id": "nq_open-validation-9",
+   "question": "what is the maximum data rate for the 802.11a standard select one",
+   "gold_answers": [
+    "54 Mbit/s"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1106",
+   "question": "colby chees is named after a town in what state",
+   "gold_answers": [
+    "Wisconsin"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2251",
+   "question": "where does porter fly out of in toronto",
+   "gold_answers": [
+    "Billy Bishop Toronto City Airport"
+   ]
+  },
+  {
+   "id": "nq_open-validation-759",
+   "question": "who sang how long has this been going on song",
+   "gold_answers": [
+    "Ace"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2490",
+   "question": "who is the owner of phoenix mall in chennai",
+   "gold_answers": [
+    "Sharyans Resources",
+    "Phoenix Mills Limited"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2226",
+   "question": "what is the second book in the alchemyst series",
+   "gold_answers": [
+    "The Magician"
+   ]
+  },
+  {
+   "id": "nq_open-validation-454",
+   "question": "who does the head of the fbi report to",
+   "gold_answers": [
+    "the Director of National Intelligence",
+    "the Attorney General"
+   ]
+  },
+  {
+   "id": "nq_open-validation-913",
+   "question": "who plays the dwarf king in the hobbit",
+   "gold_answers": [
+    "Richard Crispin Armitage"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3188",
+   "question": "how many episodes in game if thrones season 7",
+   "gold_answers": [
+    "7",
+    "seven"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1271",
+   "question": "what is the meaning of the name sinead",
+   "gold_answers": [
+    "God forgave/God gratified"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2318",
+   "question": "what is the main industry in the canadian shield",
+   "gold_answers": [
+    "mining"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1976",
+   "question": "who does the voice of marceline on adventure time",
+   "gold_answers": [
+    "Cloris Leachman",
+    "Olivia Olson",
+    "Olivia Olson in most appearances",
+    "Ava Acres as a child",
+    "Ava Acres"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2335",
+   "question": "who plays the little girl in jurassic park",
+   "gold_answers": [
+    "Ariana Clarice Richards"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1122",
+   "question": "who was the 11th prime minister of canada",
+   "gold_answers": [
+    "R. B. Bennett",
+    "Arthur Meighen"
+   ]
+  },
+  {
+   "id": "nq_open-validation-498",
+   "question": "who are the leaders of the jehovah witnesses",
+   "gold_answers": [
+    "Gerrit Lösch",
+    "Kenneth Cook",
+    "Mark Stephen Lett",
+    "Mark Sanderson",
+    "Anthony Morris III",
+    "Samuel F. Herd",
+    "David H. Splane",
+    "Geoffrey Jackson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-385",
+   "question": "genre of diary of a wimpy kid the getaway",
+   "gold_answers": [
+    "Children's novel",
+    "Graphic Novel"
+   ]
+  },
+  {
+   "id": "nq_open-validation-39",
+   "question": "who has the power (judicial) to make decisions in courts of law",
+   "gold_answers": [
+    "judges"
+   ]
+  },
+  {
+   "id": "nq_open-validation-219",
+   "question": "when is the fourth movie of the divergent series coming out",
+   "gold_answers": [
+    "never made"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1276",
+   "question": "the man in the high castle episode 1 season 1",
+   "gold_answers": [
+    "The New World"
+   ]
+  },
+  {
+   "id": "nq_open-validation-772",
+   "question": "fast and furious 7 red car abu dhabi",
+   "gold_answers": [
+    "The Lykan Hypersport"
+   ]
+  },
+  {
+   "id": "nq_open-validation-983",
+   "question": "how many seasons of the glades were made",
+   "gold_answers": [
+    "four"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2767",
+   "question": "what was the first star trek enterprise ship",
+   "gold_answers": [
+    "NCC-1701"
+   ]
+  },
+  {
+   "id": "nq_open-validation-261",
+   "question": "who played the colorado kid in rio bravo",
+   "gold_answers": [
+    "Ricky Nelson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1989",
+   "question": "what was the biggest tank in world war 2",
+   "gold_answers": [
+    "Panzerkampfwagen VIII Maus"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3328",
+   "question": "who kidnapped ben in the deep end of the ocean",
+   "gold_answers": [
+    "celebrity alumna Cecil Lockhart",
+    "Cecil Lockhart",
+    "the celebrity alumna Cecil Lockhart"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1529",
+   "question": "when is chinese new year and what year is it",
+   "gold_answers": [
+    "the year of the Dog",
+    "Friday, 16 February",
+    "year of the Dog"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2514",
+   "question": "where will the next summer and winter olympics be held",
+   "gold_answers": [
+    "Beijing",
+    "Tokyo"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2370",
+   "question": "a 58-story skyscraper in san francisco is tilting and sinking",
+   "gold_answers": [
+    "Millennium Tower"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1061",
+   "question": "when did world war 2 end in the pacific",
+   "gold_answers": [
+    "14 and 15 August 1945",
+    "September 2, 1945"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3284",
+   "question": "who has the most 70 point games in nba history",
+   "gold_answers": [
+    "Wilt Chamberlain*",
+    "Wilt Chamberlain",
+    "Booker, Devin",
+    "Chamberlain, Wilt"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1714",
+   "question": "dark parables return of the salt princess release date",
+   "gold_answers": [
+    "September 2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-485",
+   "question": "the era of the great mughals began with the accession of",
+   "gold_answers": [
+    "Akbar the Great",
+    "Babur"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1817",
+   "question": "the creation of human beings in the kumulipo happens during which wā or period of creation",
+   "gold_answers": [
+    "In the ninth wā",
+    "the ninth wā,",
+    "the ninth wā",
+    "the ninth"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2413",
+   "question": "when did the broncos win the super bowl",
+   "gold_answers": [
+    "1998",
+    "2015",
+    "1997"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3446",
+   "question": "who says that which we call a rose",
+   "gold_answers": [
+    "Juliet",
+    "William Shakespeare"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2523",
+   "question": "latest series of keeping up with the kardashians",
+   "gold_answers": [
+    "14"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1155",
+   "question": "how many games does a team have to win for the world series",
+   "gold_answers": [
+    "best-of-seven"
+   ]
+  },
+  {
+   "id": "nq_open-validation-499",
+   "question": "who was originally cast as phoebe on charmed",
+   "gold_answers": [
+    "Lori Rom"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1564",
+   "question": "what was the most important new religious figure of the new kingdom of ancient egypt",
+   "gold_answers": [
+    "Aten"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3238",
+   "question": "what is the setting of a dolls house",
+   "gold_answers": [
+    "a Norwegian town circa 1879",
+    "a Norwegian town"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1403",
+   "question": "when is last time the astros won the world series",
+   "gold_answers": [
+    "2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-882",
+   "question": "where is dakar located on the world map",
+   "gold_answers": [
+    "Senegal"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2860",
+   "question": "who sings god gave rock and roll to you",
+   "gold_answers": [
+    "the British band Argent",
+    "Petra",
+    "Kiss"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1084",
+   "question": "when did they start vaccinating for whooping cough",
+   "gold_answers": [
+    "the 1920s",
+    "the 1940s"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3382",
+   "question": "when was the seat moved to the capitol",
+   "gold_answers": [
+    "November 17, 1800",
+    "1800",
+    "December 1800"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3196",
+   "question": "who came first second and third on the grand national",
+   "gold_answers": [
+    "Pleasant Company",
+    "Bless The Wings",
+    "Tiger Roll"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2639",
+   "question": "when did come fly with me come out",
+   "gold_answers": [
+    "25 December 2010"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2671",
+   "question": "who won the battle of britain in ww2",
+   "gold_answers": [
+    "Britain",
+    "the United Kingdom",
+    "British"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2296",
+   "question": "what year did the price is right first air",
+   "gold_answers": [
+    "November 26, 1956",
+    "1956"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1173",
+   "question": "who played marius in the movie les miserables",
+   "gold_answers": [
+    "Eddie Redmayne"
+   ]
+  },
+  {
+   "id": "nq_open-validation-582",
+   "question": "the area enclosed by hysteresis loop is a measure of",
+   "gold_answers": [
+    "energy loss"
+   ]
+  },
+  {
+   "id": "nq_open-validation-650",
+   "question": "when did michael jordan return to the nba",
+   "gold_answers": [
+    "2001",
+    "1995",
+    "March 1995",
+    "in March 1995"
+   ]
+  },
+  {
+   "id": "nq_open-validation-658",
+   "question": "what is the weight of a honda fit",
+   "gold_answers": [
+    "1,020–1,080 kg"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2715",
+   "question": "region of antarctica where march of the penguins filmed",
+   "gold_answers": [
+    "Dumont d'Urville in Adélie Land",
+    "Dumont d'Urville Station",
+    "Adélie Land"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3119",
+   "question": "who ruled the ottoman empire in the 1500s",
+   "gold_answers": [
+    "Selim I"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2303",
+   "question": "what types of cells go through binary fission",
+   "gold_answers": [
+    "domains of Archaea and Bacteria",
+    "prokaryotic"
+   ]
+  },
+  {
+   "id": "nq_open-validation-443",
+   "question": "when did vat change from 17.5 to 20",
+   "gold_answers": [
+    "4 January 2011"
+   ]
+  },
+  {
+   "id": "nq_open-validation-826",
+   "question": "who wrote the text for jeanie with the light brown hair",
+   "gold_answers": [
+    "Stephen Foster"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2706",
+   "question": "what is the tigers name in life of pi",
+   "gold_answers": [
+    "Richard Parker"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3278",
+   "question": "when did united states enter world war i",
+   "gold_answers": [
+    "April 1917"
+   ]
+  },
+  {
+   "id": "nq_open-validation-860",
+   "question": "who had the best strike rate among batsmen who scored over 200 runs in the world cup",
+   "gold_answers": [
+    "Chris Gayle",
+    "Rohit Sharma"
+   ]
+  },
+  {
+   "id": "nq_open-validation-434",
+   "question": "who has won 2017 women's singles korean open series badminton championship",
+   "gold_answers": [
+    "P. V. Sindhu"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2149",
+   "question": "when did the soviet union start and end",
+   "gold_answers": [
+    "in Eurasia"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1469",
+   "question": "joined mexico and the united states to form nafta",
+   "gold_answers": [
+    "Canada"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1487",
+   "question": "the resting stage of the cell cycle is",
+   "gold_answers": [
+    "Gap 0",
+    "Interphase"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3301",
+   "question": "list the seven gifts of the holy spirit",
+   "gold_answers": [
+    "fortitude",
+    "wisdom",
+    "fear",
+    "piety",
+    "understanding",
+    "fear of the Lord",
+    "knowledge",
+    "counsel"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3465",
+   "question": "do you need a permit or license to own a gun in florida",
+   "gold_answers": [
+    "No"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3334",
+   "question": "which is the world's largest company in terms of revenue",
+   "gold_answers": [
+    "Walmart"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3192",
+   "question": "what does sip stand for in the ngn / ims context",
+   "gold_answers": [
+    "Session Initiation Protocol"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1613",
+   "question": "where do the greasers live in the outsiders",
+   "gold_answers": [
+    "Tulsa, Oklahoma"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1580",
+   "question": "who formed the indian society of oriental art",
+   "gold_answers": [
+    "Abanindranath Tagore CIE",
+    "Abanindranath Tagore"
+   ]
+  },
+  {
+   "id": "nq_open-validation-48",
+   "question": "location of the ten commandments in the bible",
+   "gold_answers": [
+    "Exodus",
+    "Deuteronomy"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2520",
+   "question": "cast of the have and have nots play",
+   "gold_answers": [
+    "Tony Hightower as Frank",
+    "Palmer Williams Jr. as Floyd",
+    "Maurice Lauchner as Lewis",
+    "Jeffery Lewis as Wallie",
+    "Alexis Jones as Diane",
+    "Kislyck Halsey as Rose",
+    "Patrice Lovely as Hattie"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1123",
+   "question": "where is hallmark channel home and family filmed",
+   "gold_answers": [
+    "Los Angeles, California"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2258",
+   "question": "what percent of the us population controls the wealth",
+   "gold_answers": [
+    "1%"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1803",
+   "question": "when did where are you now come out",
+   "gold_answers": [
+    "February 27, 2015",
+    "February 27, 2015"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2568",
+   "question": "what has been the origin of most classical dances of india",
+   "gold_answers": [
+    "the Sanskrit text Natya Shastra",
+    "Natya Shastra",
+    "The Natya Shastra"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2012",
+   "question": "when was the last easter that fell on april 1st",
+   "gold_answers": [
+    "2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1578",
+   "question": "who plays bongos on sympathy for the devil",
+   "gold_answers": [
+    "Rocky Dzidzornu",
+    "Rocky Dzidzornu – congas"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2312",
+   "question": "who was the top scorer in 2014 world cup",
+   "gold_answers": [
+    "James Rodríguez"
+   ]
+  },
+  {
+   "id": "nq_open-validation-391",
+   "question": "who plays heather in beauty and the beast",
+   "gold_answers": [
+    "Nicole Gale Anderson"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3479",
+   "question": "when do new episodes of ncis los angeles return",
+   "gold_answers": [
+    "May 13, 2018",
+    "October 1, 2017"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3059",
+   "question": "when is the last time the us lost the olympics",
+   "gold_answers": [
+    "2018 Pyeongchang"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1167",
+   "question": "where did the ancestors of the domestic goat originate",
+   "gold_answers": [
+    "Iran"
+   ]
+  },
+  {
+   "id": "nq_open-validation-281",
+   "question": "the legend of heroes trails in the sky the 3rd vita",
+   "gold_answers": [
+    "July 14, 2016"
+   ]
+  },
+  {
+   "id": "nq_open-validation-532",
+   "question": "when was the reaper invented by cyrus mccormick",
+   "gold_answers": [
+    "1837",
+    "1834"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3002",
+   "question": "who is playing halftime at the pro bowl",
+   "gold_answers": [
+    "Jordan Fisher"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2700",
+   "question": "how many strong verbs are there in german",
+   "gold_answers": [
+    "more than 200",
+    "more than 200 strong"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3573",
+   "question": "when did michael jordan get his last ring",
+   "gold_answers": [
+    "1998"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2181",
+   "question": "what is the name of india pakistan border",
+   "gold_answers": [
+    "International Border",
+    "IB",
+    "International Border (IB)",
+    "India and Pakistan Border",
+    "The India and Pakistan Border"
+   ]
+  },
+  {
+   "id": "nq_open-validation-702",
+   "question": "who picks the chief justice of the illinois supreme court",
+   "gold_answers": [
+    "the court"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1903",
+   "question": "how many lines of symmetry are there in a equilateral triangle",
+   "gold_answers": [
+    "3"
+   ]
+  },
+  {
+   "id": "nq_open-validation-524",
+   "question": "when was the first super bowl the eagles ever won",
+   "gold_answers": [
+    "2017",
+    "1948"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3477",
+   "question": "who are the nbc olympic ice skating commentators",
+   "gold_answers": [
+    "Jonny Moseley",
+    "Tanith White",
+    "Chris Vosters",
+    "Luke Van Valin",
+    "Charlie White",
+    "Johnny Weir",
+    "Tara Lipinski",
+    "Andrea Joyce",
+    "Terry Gannon"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3337",
+   "question": "who sang the original scooby doo theme song",
+   "gold_answers": [
+    "Larry Marks"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1768",
+   "question": "how old do you have to be to get a gun licence in nz",
+   "gold_answers": [
+    "16 or older"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1383",
+   "question": "what is the population of fayetteville north carolina",
+   "gold_answers": [
+    "204,408 in 2013"
+   ]
+  },
+  {
+   "id": "nq_open-validation-1429",
+   "question": "where does jack ryan live in patriot games",
+   "gold_answers": [
+    "Baltimore, Maryland"
+   ]
+  },
+  {
+   "id": "nq_open-validation-583",
+   "question": "when did rachel have her baby on friends",
+   "gold_answers": [
+    "May 16, 2002"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2499",
+   "question": "who sang the song oh what a lonely boy",
+   "gold_answers": [
+    "Andrew Gold"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2602",
+   "question": "where did the beer hall putsch take place",
+   "gold_answers": [
+    "Munich, Bavaria"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3526",
+   "question": "public companies are part of what economic sector",
+   "gold_answers": [
+    "public sector",
+    "The public sector"
+   ]
+  },
+  {
+   "id": "nq_open-validation-3309",
+   "question": "what is the process to become a santero",
+   "gold_answers": [
+    "a cleansing ritual",
+    "making Ochá (Saint)"
+   ]
+  },
+  {
+   "id": "nq_open-validation-607",
+   "question": "who is the drummer for guns and roses",
+   "gold_answers": [
+    "Frank Ferrer"
+   ]
+  },
+  {
+   "id": "nq_open-validation-649",
+   "question": "when is the end of the football season",
+   "gold_answers": [
+    "February 4, 2018"
+   ]
+  },
+  {
+   "id": "nq_open-validation-323",
+   "question": "who is the owner of reading football club",
+   "gold_answers": [
+    "Xiu Li Dai",
+    "Dai Xiuli",
+    "Dai Yongge",
+    "Yongge Dai"
+   ]
+  },
+  {
+   "id": "nq_open-validation-2836",
+   "question": "who wrote the music phantom of the opera",
+   "gold_answers": [
+    "Andrew Lloyd Webber"
+   ]
+  }
+ ]
+}

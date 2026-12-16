@@ -1,6 +1,6 @@
 """Build data/splits/*.json (deterministic). Run once; commit the result so the whole team shares it.
 
-    python scripts/make_splits.py [--config config.yaml] [--force]
+    python scripts/make_splits.py [--config config.yaml] [--add-missing | --force]
 """
 import argparse
 import json
@@ -10,15 +10,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from halugen.config import load_config  # noqa: E402
-from halugen.splits import make_splits, write_splits  # noqa: E402
+from halugen.splits import add_missing_splits, make_splits, write_splits  # noqa: E402
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config")
     ap.add_argument("--force", action="store_true", help="overwrite existing split files")
+    ap.add_argument("--add-missing", action="store_true",
+                    help="write only split files that do not exist yet; fail if an existing one would change")
     args = ap.parse_args()
     cfg = load_config(args.config)
+
+    if args.add_missing:
+        print("existing splits unchanged; added:", add_missing_splits(cfg, make_splits(cfg)) or "nothing")
+        return
 
     out_dir = cfg["paths"]["splits_dir"]
     if any(out_dir.glob("*.json")) and not args.force:
