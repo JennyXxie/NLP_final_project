@@ -11,9 +11,9 @@ import json
 import math
 import sys
 
-EXPECTED = {'triviaqa': {'train':1200,'val':300},
-            'nq_open': {'train':1200,'val':300},        # repo dataset names (data/splits, ids, files)
-            'web_questions': {'train':1200,'val':300},
+EXPECTED = {'triviaqa': {'train':1200,'val':300,'test':300},
+            'nq_open': {'train':1200,'val':300,'test':300},        # repo dataset names (data/splits, ids, files)
+            'web_questions': {'train':1200,'val':300,'test':300},
             'popqa': {'test':500},
             'gsm8k': {'test':500}}
 FIELDS = ('id','answer_span','extracted_answer','correct','correct_method',
@@ -256,8 +256,13 @@ def finalize(args):
     if not args.pilot and not required_train.issubset(datasets):
         raise ValueError(f'Missing train splits needed for final threshold: {sorted(required_train-set(datasets))}')
     if args.full:
-        desired={f'{d}_{s}' for d,ss in EXPECTED.items() for s in ss}
-        if set(datasets)!=desired: raise ValueError(f'Full run must have all 8 files: missing={sorted(desired-set(datasets))}')
+        # The 8 original files are required. The in-domain test files (triviaqa/nq_open/web_questions
+        # _test, added Dec 2026) are labeled when present, so labeling need not wait for them.
+        allowed={f'{d}_{s}' for d,ss in EXPECTED.items() for s in ss}
+        optional={f'{d}_test' for d in ('triviaqa','nq_open','web_questions')}
+        desired=allowed-optional
+        if not desired<=set(datasets) or not set(datasets)<=allowed:
+            raise ValueError(f'Full run needs the 8 core files (+ optional in-domain test): missing={sorted(desired-set(datasets))}, unexpected={sorted(set(datasets)-allowed)}')
     cutoff=threshold_sse(all_train)
     if cutoff is None: raise ValueError('No usable 2-bin threshold from training records')
     out=Path(args.output_dir)

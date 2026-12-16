@@ -143,3 +143,5 @@ It requires all eight split files with the full SCHEMA counts. It chooses the th
 - A trailing `</s>` (id 2) in `greedy_token_ids` is accepted, as the repo `SCHEMA.md` on `main` specifies; it is counted in `greedy_eos_trailing` but not an error. It decodes to an empty string, so answer spans never include it. The 5,500 full-run records are not regenerated.
 - `--split-ids` accepts the repo split format (`{"items": [{"id": ...}]}`) as well as a plain list of ids.
 - Result: `audit --full --split-ids` passes on all 8 full-run files (ready_under_schema = true).
+- In-domain test splits (`triviaqa_test`, `nq_open_test`, `web_questions_test`, 300 each, added to `main` by Natalie on 16 Dec) are accepted. `finalize --full` requires the 8 core files and labels the in-domain test files too when they are present, using the same train-fitted threshold.
+- `--backend vllm` (judge runner and `sample_semantic_v2_1.py extract`): same prompts and parsing as `local`, but batched through vLLM in float16 (not 4-bit). Add `--tensor-parallel-size 2` on Kaggle's 2x T4. Answers are cached next to the outputs, so a rerun resumes.
