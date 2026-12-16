@@ -107,8 +107,16 @@ def main():
     ap.add_argument("--min-agree", type=float, default=0.9)
     ap.add_argument("--tp", type=int, default=2, help="tensor parallel size (2 on Kaggle's 2x T4)")
     ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--only", nargs="+", help="restrict judge/samples to these file stems, e.g. triviaqa_test")
     args = ap.parse_args()
     gen_dir, work = Path(args.generations_dir), Path(args.work)
+
+    files = factual_files(gen_dir)
+    if args.only:
+        files = [g for g in files if g.stem in set(args.only)]
+        missing = set(args.only) - {g.stem for g in files}
+        if missing:
+            sys.exit(f"--only: no generation file for {sorted(missing)}")
 
     from vllm import LLM
     llm = LLM(model=args.model, dtype="float16", seed=0, tensor_parallel_size=args.tp,
@@ -116,7 +124,6 @@ def main():
 
     if "smoke" in args.phases and not smoke(gen_dir, work, Path(args.pilot_labels), llm, args.min_agree):
         sys.exit("[smoke] agreement with the pilot labels is below --min-agree; stopping before the full run")
-    files = factual_files(gen_dir)
     if "judge" in args.phases:
         for g in files:
             print(f"[judge] {g.stem}", flush=True)
