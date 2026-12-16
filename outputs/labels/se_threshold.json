@@ -1,0 +1,29 @@
+{
+  "threshold": 0.7474828665516413,
+  "method": "two-bin within-group SSE",
+  "scope": "FULL_TRAIN_ONLY",
+  "fitted_on_splits": [
+    "nq_open_train",
+    "triviaqa_train",
+    "web_questions_train"
+  ],
+  "fit_valid_records": 2901,
+  "counts": {
+    "gsm8k_test": 500,
+    "nq_open_test": 300,
+    "nq_open_train": 1200,
+    "nq_open_val": 300,
+    "popqa_test": 500,
+    "triviaqa_test": 300,
+    "triviaqa_train": 1200,
+    "triviaqa_val": 300,
+    "web_questions_test": 300,
+    "web_questions_train": 1200,
+    "web_questions_val": 300
+  },
+  "label_counts": {
+    "high": 2114,
+    "low": 3164,
+    "null": 1122
+  }
+}
