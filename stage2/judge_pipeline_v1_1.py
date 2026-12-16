@@ -111,7 +111,9 @@ def ensure_same_ids(base: dict, other: dict, label: str) -> None:
 
 
 # Numeric final answer, matching the exact textual pattern stated in TEAM_SCHEMA.md.
-_GSM8K_NUMBER = re.compile(r"(?i)\bthe\s+answer\s+is\s*[:#]?\s*([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?)")
+# Also accepts "final answer", "approximately", a leading "<", currency signs and bold markers before the number
+# ("The answer is $44.", "The answer is approximately $266.67"); the first full run missed 161/500 greedy answers.
+_GSM8K_NUMBER = re.compile(r"(?i)\bthe\s+(?:final\s+)?answer\s+is\s*[:#]?\s*(?:approximately\s+|about\s+|around\s+)?<?\**\s*(?:[$€£]|\\\$)?\s*\**([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:[eE][+-]?\d+)?)")
 
 
 def gsm8k_answer(response: str) -> str | None:
@@ -389,8 +391,11 @@ def gsm8k_cluster_samples(samples: list) -> dict:
     if len(samples) != 10:
         raise ValueError("GSM8K needs exactly 10 samples")
     numbers = [normalized_number(gsm8k_answer(sample_text(s))) for s in samples]
-    if any(v is None for v in numbers):
-        raise ValueError("GSM8K sample missing final answer number")
+    if all(v is None for v in numbers):
+        raise ValueError("GSM8K: no sample has a final answer number")
+    # Samples without a parsable number ("The answer is undefined.") form one shared no-answer cluster,
+    # the same rule the factual path uses (__NO_ANSWER__ in sample_semantic_v2_1.cluster_all).
+    numbers = [v if v is not None else "__NO_ANSWER__" for v in numbers]
     ids, seen = [], {}
     for number in numbers:
         if number not in seen:
