@@ -59,11 +59,15 @@ def load_many_jsonl(paths: list[str]) -> list[dict[str, Any]]:
     return rows
 
 
+# Dataset names as used in the repo's data/splits, record ids and generation file names.
+DATASETS = {"triviaqa", "nq_open", "web_questions", "popqa", "gsm8k"}
+
+
 def validate_generation_contract(rows: list[dict]) -> None:
     """Validate stage 1 records as required by TEAM_SCHEMA.md v1.0."""
     required = {"id", "dataset", "split", "question", "gold_answers", "prompt_token_ids",
                 "greedy_response", "greedy_token_ids", "greedy_token_logprobs", "samples", "gen_config"}
-    datasets = {"triviaqa", "nq", "webq", "popqa", "gsm8k"}
+    datasets = DATASETS
     splits = {"train", "val", "test"}
     for row in rows:
         key = row.get("id")
@@ -498,7 +502,7 @@ def export_labels(rows: list[dict], output_dir: str, split_dir: str | None = Non
     groups = {}
     for row in rows:
         key = (row.get("dataset"), row.get("split"))
-        if key[0] not in {"triviaqa", "nq", "webq", "popqa", "gsm8k"} or key[1] not in {"train", "val", "test"}:
+        if key[0] not in DATASETS or key[1] not in {"train", "val", "test"}:
             raise ValueError(f"Invalid dataset/split {key}")
         missing = [f for f in required if f not in row]
         if missing:
@@ -590,11 +594,7 @@ def cmd_join(args):
     generated = load_jsonl(args.generated)
     if args.strict_schema:
         validate_generation_contract(generated)
-        if tokenizer is not None and tokenizer.eos_token_id is not None:
-            bad = [r["id"] for r in generated if r["greedy_token_ids"] and
-                   r["greedy_token_ids"][-1] == tokenizer.eos_token_id]
-            if bad:
-                raise ValueError(f"greedy_token_ids contain final EOS; remove it to obey SCHEMA: {bad[:5]}")
+        # A final </s> in greedy_token_ids is allowed (repo SCHEMA.md); spans never include it.
     rows = join_stages(generated, load_jsonl(args.extracted),
                        load_jsonl(args.correctness), tokenizer=tokenizer,
                        exact_span_validation=args.strict_schema)

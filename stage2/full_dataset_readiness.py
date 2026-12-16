@@ -12,8 +12,8 @@ import math
 import sys
 
 EXPECTED = {'triviaqa': {'train':1200,'val':300},
-            'nq': {'train':1200,'val':300},
-            'webq': {'train':1200,'val':300},
+            'nq_open': {'train':1200,'val':300},        # repo dataset names (data/splits, ids, files)
+            'web_questions': {'train':1200,'val':300},
             'popqa': {'test':500},
             'gsm8k': {'test':500}}
 FIELDS = ('id','answer_span','extracted_answer','correct','correct_method',
@@ -129,8 +129,8 @@ def audit_data(generated, samples=None, entropy=None, labels=None, split_ids=Non
                     report.err(f'{rid}: sample {j} must contain text and numeric total_logprob')
         if not isinstance(g.get('gen_config'),dict): report.err(f'{rid}: gen_config must be dict')
     report.stats['dataset_splits'] = {f'{a}_{b}':n for (a,b),n in sorted(dsplits.items())}
-    if report.stats['greedy_eos_trailing']:
-        report.err(f"Trailing EOS token 2 in {report.stats['greedy_eos_trailing']} greedy_token_ids; SCHEMA v1.0 excludes it. Ask Natalie to fix source; do NOT retokenize.")
+    # Repo SCHEMA.md (main): greedy_token_ids keep the final </s> (id 2) when the model stopped by itself,
+    # with a matching log-prob. Answer spans index tokens before it, so it is counted, not rejected.
     if len(dsplits) > 1: report.err('One generation file contains multiple dataset/split combinations')
     if full:
         for (ds,sp),count in dsplits.items():
@@ -138,6 +138,8 @@ def audit_data(generated, samples=None, entropy=None, labels=None, split_ids=Non
             if want is not None and count!=want: report.err(f'{ds}_{sp}: expected {want} records but found {count}')
     if split_ids:
         wanted=json.loads(Path(split_ids).read_text(encoding='utf-8'))
+        if isinstance(wanted,dict) and isinstance(wanted.get('items'),list):  # repo format: {"items": [{"id": ...}, ...]}
+            wanted=[it.get('id') if isinstance(it,dict) else it for it in wanted['items']]
         if not isinstance(wanted,list) or len(wanted)!=len(set(wanted)):
             report.err('Invalid split IDs JSON (must be unique list)')
         elif set(wanted)!=set(gmap): report.err(f'Split ID mismatch: missing {len(set(wanted)-set(gmap))}, unexpected {len(set(gmap)-set(wanted))}')
@@ -242,8 +244,6 @@ def finalize(args):
             if rid in seen: raise ValueError(f'{rid}: repeated across {seen[rid]} and {stem}')
             seen[rid]=stem
             if g.get('dataset')!=ds or g.get('split')!=sp: raise ValueError(f'{rid}: mixed metadata')
-            if g.get('greedy_token_ids',[]) and g['greedy_token_ids'][-1]==2 and args.full:
-                raise ValueError(f'{stem}: EOS token in generation; source not SCHEMA v1.0 compliant')
             e=er[rid]
             ids=e.get('cluster_ids'); v=e.get('semantic_entropy')
             if not isinstance(ids,list) or len(ids)!=10: raise ValueError(f'{rid}: cluster_ids not length 10')
@@ -252,7 +252,7 @@ def finalize(args):
             if sp=='train' and v is not None: all_train.append(v)
         datasets[stem]=(grows,cr,er,ds,sp)
         totals[stem]=len(grows)
-    required_train={'triviaqa_train','nq_train','webq_train'}
+    required_train={'triviaqa_train','nq_open_train','web_questions_train'}
     if not args.pilot and not required_train.issubset(datasets):
         raise ValueError(f'Missing train splits needed for final threshold: {sorted(required_train-set(datasets))}')
     if args.full:

@@ -33,8 +33,8 @@ For a detailed span verification, supply `--tokenizer mistralai/Mistral-7B-Instr
 The team contract requires exactly eight files in `outputs/generations/`:
 
 - `triviaqa_train.jsonl` (1200), `triviaqa_val.jsonl` (300)
-- `nq_train.jsonl` (1200), `nq_val.jsonl` (300)
-- `webq_train.jsonl` (1200), `webq_val.jsonl` (300)
+- `nq_open_train.jsonl` (1200), `nq_open_val.jsonl` (300)
+- `web_questions_train.jsonl` (1200), `web_questions_val.jsonl` (300)
 - `popqa_test.jsonl` (500), `gsm8k_test.jsonl` (500)
 
 For each file run the *read-only* preflight:
@@ -55,7 +55,7 @@ The preflight will stop on a missing field, duplicate ID, invalid sample list, o
 
 ## C. Run the stages for non-GSM8K splits
 
-This uses a single consistent fixed model/algorithm instead of manually editing labels. On a GPU Colab, upload the scripts to `/content/` and run once per input split, changing only `stem` (e.g. `triviaqa_train`, `triviaqa_val`, `nq_train`, ...). Use separate input/output directories so no stage modifies another's files.
+This uses a single consistent fixed model/algorithm instead of manually editing labels. On a GPU Colab, upload the scripts to `/content/` and run once per input split, changing only `stem` (e.g. `triviaqa_train`, `triviaqa_val`, `nq_open_train`, ...). Use separate input/output directories so no stage modifies another's files.
 
 ```python
 import subprocess
@@ -126,7 +126,7 @@ After all eight split files have matching `outputs/work/base_labels/` and `outpu
   --full
 ```
 
-It requires all eight split files with the full SCHEMA counts and **refuses production export if EOS is still present**. It chooses the threshold from available `triviaqa_train`, `nq_train`, and `webq_train` entropy records only, then applies that SAME cutoff to validation and held-out test splits. It writes only the nine official stage-2 label fields, matched on ID, and retains nulls. The threshold is written to `outputs/labels/se_threshold.json`. Use a **new output directory** if re-running; the command refuses to overwrite by default.
+It requires all eight split files with the full SCHEMA counts. It chooses the threshold from available `triviaqa_train`, `nq_open_train`, and `web_questions_train` entropy records only, then applies that SAME cutoff to validation and held-out test splits. It writes only the nine official stage-2 label fields, matched on ID, and retains nulls. The threshold is written to `outputs/labels/se_threshold.json`. Use a **new output directory** if re-running; the command refuses to overwrite by default.
 
 ## Limitations and decisions to agree with the team
 
@@ -136,3 +136,10 @@ It requires all eight split files with the full SCHEMA counts and **refuses prod
 4. **Remaining nulls:** valid and expected when extraction is ambiguous. Do not manually force every record to have a score.
 5. **Label accuracy:** do a small, predefined, blind random audit (e.g. 100 questions) rather than hand-editing cases selected based on the model's prediction. Keep a log of corrections.
 6. This package's automated tests cover structural logic, not actual 5,500-question inference. GPU throughput and real-data accuracy still require validation on received files.
+
+## Repo compatibility changes (Jenny, 16 Dec 2026)
+
+- Dataset names follow the repo: `nq_open` and `web_questions` (not `nq` / `webq`), matching `data/splits/`, record ids and file names.
+- A trailing `</s>` (id 2) in `greedy_token_ids` is accepted, as the repo `SCHEMA.md` on `main` specifies; it is counted in `greedy_eos_trailing` but not an error. It decodes to an empty string, so answer spans never include it. The 5,500 full-run records are not regenerated.
+- `--split-ids` accepts the repo split format (`{"items": [{"id": ...}]}`) as well as a plain list of ids.
+- Result: `audit --full --split-ids` passes on all 8 full-run files (ready_under_schema = true).
