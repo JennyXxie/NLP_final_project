@@ -1,6 +1,6 @@
 # Stage 3 + 4 results (hidden states, probes, frozen test scores)
 
-Produced on Kaggle from branch `jenny/extract-probes`:
+Produced on Kaggle from the stage 3/4 code (now on `main`):
 - **Run 1** `notebookb1d5465eff` v3 (2x T4, 5,685 s, `scripts/kaggle_extract_probes.sh`): hidden states for all 11 sets, parity check, probe grid (layer and C chosen on val), diagnostics. No test set read.
 - **Run 2** `notebook7c9f2f43a4` v1 (CPU, 60 s, `scripts/kaggle_freeze_score.sh`): `--freeze` (72 probes hashed in `outputs/probes/FROZEN.json`), then `--score` once on all five test sets.
 
