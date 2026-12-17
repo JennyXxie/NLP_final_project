@@ -9,4 +9,3 @@ tqdm
 pytest
 # optional, for faster sampling (GPU only): pip install vllm
 scikit-learn
-# optional, for report figures: matplotlib
