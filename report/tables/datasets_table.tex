@@ -1,0 +1,21 @@
+% Needs \usepackage{booktabs}. Citation keys are the ones in references.bib.
+\begin{table}[t]
+\centering\small
+\caption{Datasets and their roles. Each question has one greedy answer and 10 samples (6,400 questions in total).
+Splits share no questions.}
+\label{tab:datasets}
+\begin{tabular}{@{}llrrrl@{}}
+\toprule
+Dataset & Questions & Train & Val & Test & Role of the test set \\
+\midrule
+TriviaQA~\cite{joshi2017triviaqa}                 & trivia                & 1,200 & 300 & 300 & in-domain \\
+NQ-open~\cite{kwiatkowski2019nq,lee2019latent}    & Google searches       & 1,200 & 300 & 300 & in-domain \\
+WebQuestions~\cite{berant2013webq}                & Freebase web queries  & 1,200 & 300 & 300 & in-domain \\
+\midrule
+PopQA~\cite{mallen2023popqa}                      & long-tail entities    & --    & --  & 500 & near transfer (factual) \\
+GSM8K~\cite{cobbe2021gsm8k}                       & math word problems    & --    & --  & 500 & far transfer (math) \\
+\midrule
+Total                                             &                       & 3,600 & 900 & 1,900 & \\
+\bottomrule
+\end{tabular}
+\end{table}
