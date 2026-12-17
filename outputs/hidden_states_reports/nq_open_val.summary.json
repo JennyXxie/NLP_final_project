@@ -1,0 +1,34 @@
+{
+ "file": "/kaggle/working/NLP_final_project/outputs/hidden_states/nq_open_val.npz",
+ "n": 300,
+ "layers": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32
+ ],
+ "dim": 4096,
+ "n_valid": {
+  "end_of_question": 300,
+  "final_token": 300,
+  "last_answer_token": 271
+ },
+ "lp_max_abs_diff": {
+  "max": 0.04884672164916992,
+  "mean": 0.007109689060598612
+ },
+ "failures": {}
+}

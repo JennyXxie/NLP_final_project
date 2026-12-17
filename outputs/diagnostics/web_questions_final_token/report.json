@@ -1,0 +1,172 @@
+{
+ "dataset": "web_questions",
+ "position": "final_token",
+ "mode": "train/val",
+ "n": 1140,
+ "n_errors": 388,
+ "check1_label_direction": {
+  "target_is_error": true,
+  "error_rate": 0.34035087719298246,
+  "auroc_below_0.5": false
+ },
+ "check2_positions": {
+  "responses_ending_in_eos": 1139,
+  "positions_on_eos": 0,
+  "ok": true,
+  "examples": [
+   {
+    "response": "Senator/Lawyer",
+    "end_of_question": "]",
+    "final_token": "yer",
+    "last_answer_token": "yer"
+   },
+   {
+    "response": "Mandarin",
+    "end_of_question": "]",
+    "final_token": "arin",
+    "last_answer_token": "arin"
+   },
+   {
+    "response": "Anne Frank died by the hands of the Nazis. She did not die o",
+    "end_of_question": "]",
+    "final_token": ".",
+    "last_answer_token": "is"
+   },
+   {
+    "response": "Seattle Mariners (MLB)",
+    "end_of_question": "]",
+    "final_token": ")",
+    "last_answer_token": ")"
+   },
+   {
+    "response": "1906",
+    "end_of_question": "]",
+    "final_token": "6",
+    "last_answer_token": "6"
+   }
+  ]
+ },
+ "check3_scaling": {
+  "raw_feature_std_min": 0.03941465669745989,
+  "raw_feature_std_max": 0.2685834410658201,
+  "raw_abs_max": 1.1904296875,
+  "auroc_scaled": 0.7960604516895908,
+  "auroc_unscaled": 0.7274579724910851,
+  "layer": 16
+ },
+ "check4_selected": {
+  "layer": 16,
+  "C": 0.01,
+  "val_auroc": 0.7960604516895908
+ },
+ "c_sweep_at_selected_layer": [
+  {
+   "layer": 16,
+   "C": 0.0001,
+   "val_auroc": 0.750382068262863,
+   "train_auroc": 0.8490687563737856
+  },
+  {
+   "layer": 16,
+   "C": 0.001,
+   "val_auroc": 0.7935133299371709,
+   "train_auroc": 0.9777521335408729
+  },
+  {
+   "layer": 16,
+   "C": 0.01,
+   "val_auroc": 0.7960604516895908,
+   "train_auroc": 0.9999463260157802
+  },
+  {
+   "layer": 16,
+   "C": 0.1,
+   "val_auroc": 0.7864662930888097,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 1.0,
+   "val_auroc": 0.7806079130582442,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 10.0,
+   "val_auroc": 0.7801833927661742,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 100.0,
+   "val_auroc": 0.7843436916284598,
+   "train_auroc": 1.0
+  }
+ ],
+ "learning_curve": [
+  {
+   "n_train": 100,
+   "val_auroc_mean": 0.6811852606554594,
+   "val_auroc_std": 0.019512201390002037,
+   "train_auroc_mean": 1.0
+  },
+  {
+   "n_train": 200,
+   "val_auroc_mean": 0.7189336050263202,
+   "val_auroc_std": 0.04126786542109159,
+   "train_auroc_mean": 1.0
+  },
+  {
+   "n_train": 400,
+   "val_auroc_mean": 0.7602988622856173,
+   "val_auroc_std": 0.013541534570076426,
+   "train_auroc_mean": 1.0
+  },
+  {
+   "n_train": 600,
+   "val_auroc_mean": 0.7600441501103753,
+   "val_auroc_std": 0.016461966414749854,
+   "train_auroc_mean": 0.9999975242622302
+  },
+  {
+   "n_train": 800,
+   "val_auroc_mean": 0.7925114620478858,
+   "val_auroc_std": 0.006163449874423852,
+   "train_auroc_mean": 0.9999763257575758
+  }
+ ],
+ "overfit_tiny": {
+  "n": 20,
+  "C": 100.0,
+  "train_auroc": 1.0,
+  "train_acc": 1.0,
+  "ok": true
+ },
+ "shuffled_control": {
+  "C": 0.01,
+  "repeats": 10,
+  "val_auroc_mean": 0.4980302258447954,
+  "val_auroc_std": 0.05048628058713262,
+  "val_aurocs": [
+   0.5008490405841399,
+   0.4030395652912209,
+   0.5892341653931058,
+   0.45593479368313805,
+   0.5483953132959756,
+   0.45712345050093395,
+   0.5208863983698421,
+   0.500339616233656,
+   0.47401935812531837,
+   0.5304805569706232
+  ],
+  "ok": true
+ },
+ "probe_vs_logits": {
+  "probe": 0.7960604516895908,
+  "-lp_mean": 0.651808456444218,
+  "-lp_min": 0.6552046187807777,
+  "logit_lr": 0.6445916114790287,
+  "probe+logit": 0.7988622856172525,
+  "n_heldout": 229
+ }
+}

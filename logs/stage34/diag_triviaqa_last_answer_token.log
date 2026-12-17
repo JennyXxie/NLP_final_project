@@ -1,0 +1,29 @@
+[diag] triviaqa/last_answer_token: n=1276, errors=352, train/val
+1 label direction : {'target_is_error': True, 'error_rate': 0.27586206896551724, 'auroc_below_0.5': False}
+2 token positions : {'responses_ending_in_eos': 1276, 'positions_on_eos': 0, 'ok': True}
+      {'response': '"Dirty Dancing"', 'end_of_question': ']', 'final_token': '"', 'last_answer_token': 'ancing'}
+      {'response': 'Proxima Centauri', 'end_of_question': ']', 'final_token': 'i', 'last_answer_token': 'i'}
+      {'response': 'Shirley Bassey', 'end_of_question': ']', 'final_token': 'y', 'last_answer_token': 'y'}
+      {'response': 'The Mayor of Casterbridge', 'end_of_question': ']', 'final_token': 'bridge', 'last_answer_token': 'bridge'}
+      {'response': 'Muriel Spark', 'end_of_question': ']', 'final_token': 'ark', 'last_answer_token': 'ark'}
+3 scaling         : {'raw_feature_std_min': 0.04, 'raw_feature_std_max': 0.353, 'raw_abs_max': 1.705, 'auroc_scaled': 0.834, 'auroc_unscaled': 0.835, 'layer': 16}
+4 layer x C       : {'layer': 18, 'C': 0.001, 'val_auroc': 0.8434527640706573}
+  train vs held-out AUROC by C at layer 18
+     C=0.0001   train 0.917   held-out 0.841
+     C=0.001    train 0.993   held-out 0.843
+     C=0.01     train 1.000   held-out 0.830
+     C=0.1      train 1.000   held-out 0.818
+     C=1        train 1.000   held-out 0.813
+     C=10       train 1.000   held-out 0.809
+     C=100      train 1.000   held-out 0.796
+  learning curve  :
+     n=100   train 1.000   held-out 0.771 ± 0.035
+     n=200   train 1.000   held-out 0.815 ± 0.010
+     n=400   train 0.999   held-out 0.834 ± 0.010
+     n=600   train 0.998   held-out 0.832 ± 0.005
+     n=800   train 0.995   held-out 0.840 ± 0.007
+     n=1000  train 0.993   held-out 0.844 ± 0.002
+  overfit tiny set: {'n': 20, 'C': 100.0, 'train_auroc': 1.0, 'train_acc': 1.0, 'ok': True}
+  shuffled-label control: held-out 0.487 ± 0.024 (expect ~0.5)
+  probe vs logits (held-out error AUROC): {'probe': 0.843, '-lp_mean': 0.762, '-lp_min': 0.754, 'logit_lr': 0.743, 'probe+logit': 0.856, 'n_heldout': 256}
+saved -> /kaggle/working/NLP_final_project/outputs/diagnostics/triviaqa_last_answer_token

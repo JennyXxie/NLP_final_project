@@ -1,0 +1,30 @@
+{
+ "rerun_max_abs_diff": {
+  "web_questions-test-1909": {
+   "abs": 0.078125,
+   "rel": 0.001358695652173913
+  },
+  "web_questions-test-1621": {
+   "abs": 0.09375,
+   "rel": 0.0015432098765432098
+  },
+  "web_questions-test-1230": {
+   "abs": 0.15625,
+   "rel": 0.0029120559114735
+  },
+  "web_questions-test-619": {
+   "abs": 0.140625,
+   "rel": 0.0018955349620893007
+  },
+  "web_questions-test-934": {
+   "abs": 0.171875,
+   "rel": 0.0024250440917107582
+  }
+ },
+ "lp_max_abs_diff": 0.05149102210998535,
+ "rerun_ok": true,
+ "lp_ok": true,
+ "zero_rows_match_null_spans": true,
+ "n_null_span": 26,
+ "ok": true
+}

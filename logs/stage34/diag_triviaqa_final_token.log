@@ -1,0 +1,30 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[diag] triviaqa/final_token: n=1281, errors=355, train/val
+1 label direction : {'target_is_error': True, 'error_rate': 0.27712724434035907, 'auroc_below_0.5': False}
+2 token positions : {'responses_ending_in_eos': 1281, 'positions_on_eos': 0, 'ok': True}
+      {'response': '"Dirty Dancing"', 'end_of_question': ']', 'final_token': '"', 'last_answer_token': 'ancing'}
+      {'response': 'Proxima Centauri', 'end_of_question': ']', 'final_token': 'i', 'last_answer_token': 'i'}
+      {'response': 'Shirley Bassey', 'end_of_question': ']', 'final_token': 'y', 'last_answer_token': 'y'}
+      {'response': 'The Mayor of Casterbridge', 'end_of_question': ']', 'final_token': 'bridge', 'last_answer_token': 'bridge'}
+      {'response': 'Muriel Spark', 'end_of_question': ']', 'final_token': 'ark', 'last_answer_token': 'ark'}
+3 scaling         : {'raw_feature_std_min': 0.039, 'raw_feature_std_max': 0.316, 'raw_abs_max': 1.427, 'auroc_scaled': 0.828, 'auroc_unscaled': 0.839, 'layer': 16}
+4 layer x C       : {'layer': 16, 'C': 0.0001, 'val_auroc': 0.8459745762711864}
+  train vs held-out AUROC by C at layer 16
+     C=0.0001   train 0.907   held-out 0.846
+     C=0.001    train 0.989   held-out 0.841
+     C=0.01     train 1.000   held-out 0.828
+     C=0.1      train 1.000   held-out 0.822
+     C=1        train 1.000   held-out 0.816
+     C=10       train 1.000   held-out 0.806
+     C=100      train 1.000   held-out 0.786
+  learning curve  :
+     n=100   train 0.959   held-out 0.782 ± 0.013
+     n=200   train 0.937   held-out 0.817 ± 0.005
+     n=400   train 0.916   held-out 0.831 ± 0.008
+     n=600   train 0.911   held-out 0.834 ± 0.008
+     n=800   train 0.909   held-out 0.842 ± 0.004
+     n=1000  train 0.907   held-out 0.846 ± 0.001
+  overfit tiny set: {'n': 20, 'C': 100.0, 'train_auroc': 1.0, 'train_acc': 1.0, 'ok': True}
+  shuffled-label control: held-out 0.538 ± 0.089 (expect ~0.5)
+  probe vs logits (held-out error AUROC): {'probe': 0.846, '-lp_mean': 0.764, '-lp_min': 0.757, 'logit_lr': 0.747, 'probe+logit': 0.853, 'n_heldout': 257}
+saved -> /kaggle/working/NLP_final_project/outputs/diagnostics/triviaqa_final_token

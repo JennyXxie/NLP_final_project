@@ -1,0 +1,172 @@
+{
+ "dataset": "nq_open",
+ "position": "last_answer_token",
+ "mode": "train/val",
+ "n": 1088,
+ "n_errors": 528,
+ "check1_label_direction": {
+  "target_is_error": true,
+  "error_rate": 0.4852941176470588,
+  "auroc_below_0.5": false
+ },
+ "check2_positions": {
+  "responses_ending_in_eos": 1088,
+  "positions_on_eos": 0,
+  "ok": true,
+  "examples": [
+   {
+    "response": "Puerto Rico, 1995 (67.8 ft)",
+    "end_of_question": "]",
+    "final_token": ")",
+    "last_answer_token": ")"
+   },
+   {
+    "response": "President of the United States",
+    "end_of_question": "]",
+    "final_token": "\u2581States",
+    "last_answer_token": "\u2581States"
+   },
+   {
+    "response": "Neal Schon (of Journey) and Steve Perry (duet)",
+    "end_of_question": "]",
+    "final_token": ")",
+    "last_answer_token": "\u2581Perry"
+   },
+   {
+    "response": "1938",
+    "end_of_question": "]",
+    "final_token": "8",
+    "last_answer_token": "8"
+   },
+   {
+    "response": "Persian miniatures",
+    "end_of_question": "]",
+    "final_token": "atures",
+    "last_answer_token": "atures"
+   }
+  ]
+ },
+ "check3_scaling": {
+  "raw_feature_std_min": 0.04235078313288278,
+  "raw_feature_std_max": 0.334622476721146,
+  "raw_abs_max": 1.9140625,
+  "auroc_scaled": 0.7913638668244042,
+  "auroc_unscaled": 0.7494507351698495,
+  "layer": 16
+ },
+ "check4_selected": {
+  "layer": 16,
+  "C": 0.001,
+  "val_auroc": 0.8031096839614669
+ },
+ "c_sweep_at_selected_layer": [
+  {
+   "layer": 16,
+   "C": 0.0001,
+   "val_auroc": 0.7788575291532871,
+   "train_auroc": 0.8761984977063004
+  },
+  {
+   "layer": 16,
+   "C": 0.001,
+   "val_auroc": 0.8031096839614669,
+   "train_auroc": 0.9819629405968915
+  },
+  {
+   "layer": 16,
+   "C": 0.01,
+   "val_auroc": 0.7913638668244042,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 0.1,
+   "val_auroc": 0.7844346797363528,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 1.0,
+   "val_auroc": 0.7834206523576137,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 10.0,
+   "val_auroc": 0.7767449721142471,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 100.0,
+   "val_auroc": 0.7655906709481155,
+   "train_auroc": 1.0
+  }
+ ],
+ "learning_curve": [
+  {
+   "n_train": 100,
+   "val_auroc_mean": 0.7058475578840628,
+   "val_auroc_std": 0.038522995171204256,
+   "train_auroc_mean": 0.9998400000000001
+  },
+  {
+   "n_train": 200,
+   "val_auroc_mean": 0.7459861416258239,
+   "val_auroc_std": 0.032105663010173494,
+   "train_auroc_mean": 0.9968996899689969
+  },
+  {
+   "n_train": 400,
+   "val_auroc_mean": 0.7834544532702383,
+   "val_auroc_std": 0.017349830983005438,
+   "train_auroc_mean": 0.9938543854385438
+  },
+  {
+   "n_train": 600,
+   "val_auroc_mean": 0.7908737535913469,
+   "val_auroc_std": 0.01079771198664556,
+   "train_auroc_mean": 0.9884439308413707
+  },
+  {
+   "n_train": 800,
+   "val_auroc_mean": 0.7952002704073011,
+   "val_auroc_std": 0.0050267423567426014,
+   "train_auroc_mean": 0.9834265677444355
+  }
+ ],
+ "overfit_tiny": {
+  "n": 20,
+  "C": 100.0,
+  "train_auroc": 1.0,
+  "train_acc": 1.0,
+  "ok": true
+ },
+ "shuffled_control": {
+  "C": 0.001,
+  "repeats": 10,
+  "val_auroc_mean": 0.4995690383640358,
+  "val_auroc_std": 0.031494612503136156,
+  "val_aurocs": [
+   0.5435186750042251,
+   0.45791786378232213,
+   0.5063376711171201,
+   0.5214635795166469,
+   0.4910427581544702,
+   0.43932736183876964,
+   0.49171877640696293,
+   0.5321108669934088,
+   0.4858881189792124,
+   0.5263647118472199
+  ],
+  "ok": true
+ },
+ "probe_vs_logits": {
+  "probe": 0.8031096839614669,
+  "-lp_mean": 0.7144667906033462,
+  "-lp_min": 0.7103261788068278,
+  "logit_lr": 0.7027209734662835,
+  "probe+logit": 0.7953354740577995,
+  "n_heldout": 219
+ }
+}

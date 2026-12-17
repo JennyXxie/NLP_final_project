@@ -1,0 +1,28 @@
+[diag] nq_open/final_token: n=1090, errors=529, train/val
+1 label direction : {'target_is_error': True, 'error_rate': 0.4853211009174312, 'auroc_below_0.5': False}
+2 token positions : {'responses_ending_in_eos': 1090, 'positions_on_eos': 0, 'ok': True}
+      {'response': 'Puerto Rico, 1995 (67.8 ft)', 'end_of_question': ']', 'final_token': ')', 'last_answer_token': ')'}
+      {'response': 'President of the United States', 'end_of_question': ']', 'final_token': '▁States', 'last_answer_token': '▁States'}
+      {'response': 'Neal Schon (of Journey) and Steve Perry (duet)', 'end_of_question': ']', 'final_token': ')', 'last_answer_token': '▁Perry'}
+      {'response': '1938', 'end_of_question': ']', 'final_token': '8', 'last_answer_token': '8'}
+      {'response': 'Persian miniatures', 'end_of_question': ']', 'final_token': 'atures', 'last_answer_token': 'atures'}
+3 scaling         : {'raw_feature_std_min': 0.041, 'raw_feature_std_max': 0.299, 'raw_abs_max': 1.526, 'auroc_scaled': 0.785, 'auroc_unscaled': 0.726, 'layer': 16}
+4 layer x C       : {'layer': 16, 'C': 0.001, 'val_auroc': 0.7980051965468108}
+  train vs held-out AUROC by C at layer 16
+     C=0.0001   train 0.861   held-out 0.762
+     C=0.001    train 0.975   held-out 0.798
+     C=0.01     train 1.000   held-out 0.785
+     C=0.1      train 1.000   held-out 0.776
+     C=1        train 1.000   held-out 0.772
+     C=10       train 1.000   held-out 0.771
+     C=100      train 1.000   held-out 0.772
+  learning curve  :
+     n=100   train 1.000   held-out 0.711 ± 0.041
+     n=200   train 0.995   held-out 0.746 ± 0.028
+     n=400   train 0.989   held-out 0.771 ± 0.012
+     n=600   train 0.982   held-out 0.786 ± 0.008
+     n=800   train 0.977   held-out 0.792 ± 0.007
+  overfit tiny set: {'n': 20, 'C': 100.0, 'train_auroc': 1.0, 'train_acc': 1.0, 'ok': True}
+  shuffled-label control: held-out 0.494 ± 0.037 (expect ~0.5)
+  probe vs logits (held-out error AUROC): {'probe': 0.798, '-lp_mean': 0.711, '-lp_min': 0.705, 'logit_lr': 0.698, 'probe+logit': 0.791, 'n_heldout': 220}
+saved -> /kaggle/working/NLP_final_project/outputs/diagnostics/nq_open_final_token

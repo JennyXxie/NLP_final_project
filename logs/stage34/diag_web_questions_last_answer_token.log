@@ -1,0 +1,28 @@
+[diag] web_questions/last_answer_token: n=1136, errors=387, train/val
+1 label direction : {'target_is_error': True, 'error_rate': 0.34066901408450706, 'auroc_below_0.5': False}
+2 token positions : {'responses_ending_in_eos': 1135, 'positions_on_eos': 0, 'ok': True}
+      {'response': 'Senator/Lawyer', 'end_of_question': ']', 'final_token': 'yer', 'last_answer_token': 'yer'}
+      {'response': 'Mandarin', 'end_of_question': ']', 'final_token': 'arin', 'last_answer_token': 'arin'}
+      {'response': 'Anne Frank died by the hands of the Nazis. She did not die o', 'end_of_question': ']', 'final_token': '.', 'last_answer_token': 'is'}
+      {'response': 'Seattle Mariners (MLB)', 'end_of_question': ']', 'final_token': ')', 'last_answer_token': ')'}
+      {'response': '1906', 'end_of_question': ']', 'final_token': '6', 'last_answer_token': '6'}
+3 scaling         : {'raw_feature_std_min': 0.041, 'raw_feature_std_max': 0.31, 'raw_abs_max': 1.635, 'auroc_scaled': 0.782, 'auroc_unscaled': 0.722, 'layer': 16}
+4 layer x C       : {'layer': 18, 'C': 0.001, 'val_auroc': 0.7855411255411255}
+  train vs held-out AUROC by C at layer 18
+     C=0.0001   train 0.870   held-out 0.754
+     C=0.001    train 0.979   held-out 0.786
+     C=0.01     train 1.000   held-out 0.782
+     C=0.1      train 1.000   held-out 0.771
+     C=1        train 1.000   held-out 0.765
+     C=10       train 1.000   held-out 0.767
+     C=100      train 1.000   held-out 0.763
+  learning curve  :
+     n=100   train 1.000   held-out 0.665 ± 0.034
+     n=200   train 0.998   held-out 0.708 ± 0.023
+     n=400   train 0.993   held-out 0.773 ± 0.012
+     n=600   train 0.987   held-out 0.763 ± 0.007
+     n=800   train 0.982   held-out 0.785 ± 0.012
+  overfit tiny set: {'n': 20, 'C': 100.0, 'train_auroc': 1.0, 'train_acc': 1.0, 'ok': True}
+  shuffled-label control: held-out 0.461 ± 0.046 (expect ~0.5)
+  probe vs logits (held-out error AUROC): {'probe': 0.786, '-lp_mean': 0.648, '-lp_min': 0.65, 'logit_lr': 0.641, 'probe+logit': 0.794, 'n_heldout': 227}
+saved -> /kaggle/working/NLP_final_project/outputs/diagnostics/web_questions_last_answer_token
