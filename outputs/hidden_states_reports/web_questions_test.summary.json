@@ -1,0 +1,34 @@
+{
+ "file": "/kaggle/working/NLP_final_project/outputs/hidden_states/web_questions_test.npz",
+ "n": 300,
+ "layers": [
+  0,
+  2,
+  4,
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  22,
+  24,
+  26,
+  28,
+  30,
+  32
+ ],
+ "dim": 4096,
+ "n_valid": {
+  "end_of_question": 300,
+  "final_token": 300,
+  "last_answer_token": 274
+ },
+ "lp_max_abs_diff": {
+  "max": 0.05149102210998535,
+  "mean": 0.00677151745185256
+ },
+ "failures": {}
+}

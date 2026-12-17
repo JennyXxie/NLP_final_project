@@ -1,0 +1,30 @@
+{
+ "rerun_max_abs_diff": {
+  "triviaqa-qz_1380": {
+   "abs": 0.1875,
+   "rel": 0.002742230347349177
+  },
+  "triviaqa-sfq_12863": {
+   "abs": 0.109375,
+   "rel": 0.0016218721037998146
+  },
+  "triviaqa-dpql_99": {
+   "abs": 0.15625,
+   "rel": 0.0027247956403269754
+  },
+  "triviaqa-sfq_3563": {
+   "abs": 0.09375,
+   "rel": 0.0012919896640826874
+  },
+  "triviaqa-sfq_2447": {
+   "abs": 0.140625,
+   "rel": 0.0020737327188940094
+  }
+ },
+ "lp_max_abs_diff": 0.05804610252380371,
+ "rerun_ok": true,
+ "lp_ok": true,
+ "zero_rows_match_null_spans": true,
+ "n_null_span": 54,
+ "ok": true
+}

@@ -1,0 +1,1 @@
+wrote 55112 rows for [('triviaqa', 'test'), ('nq_open', 'test'), ('web_questions', 'test'), ('popqa', 'test'), ('gsm8k', 'test')] -> /kaggle/working/NLP_final_project/outputs/probe_scores.jsonl

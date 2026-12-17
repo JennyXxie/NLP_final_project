@@ -1,0 +1,30 @@
+{
+ "rerun_max_abs_diff": {
+  "nq_open-validation-1155": {
+   "abs": 0.15625,
+   "rel": 0.0023062730627306273
+  },
+  "nq_open-validation-210": {
+   "abs": 0.109375,
+   "rel": 0.0015527950310559005
+  },
+  "nq_open-validation-2251": {
+   "abs": 0.09375,
+   "rel": 0.0013380909901873326
+  },
+  "nq_open-validation-1001": {
+   "abs": 0.078125,
+   "rel": 0.001188212927756654
+  },
+  "nq_open-validation-1358": {
+   "abs": 0.15625,
+   "rel": 0.0021853146853146855
+  }
+ },
+ "lp_max_abs_diff": 0.04405713081359863,
+ "rerun_ok": true,
+ "lp_ok": true,
+ "zero_rows_match_null_spans": true,
+ "n_null_span": 30,
+ "ok": true
+}

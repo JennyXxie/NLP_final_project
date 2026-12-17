@@ -1,0 +1,30 @@
+{
+ "rerun_max_abs_diff": {
+  "gsm8k-test-760": {
+   "abs": 0.1015625,
+   "rel": 0.0015359168241965973
+  },
+  "gsm8k-test-628": {
+   "abs": 0.21875,
+   "rel": 0.004002287021154946
+  },
+  "gsm8k-test-678": {
+   "abs": 0.130859375,
+   "rel": 0.002067901234567901
+  },
+  "gsm8k-test-1190": {
+   "abs": 0.09375,
+   "rel": 0.0014903129657228018
+  },
+  "gsm8k-test-656": {
+   "abs": 0.140625,
+   "rel": 0.0016387472687545521
+  }
+ },
+ "lp_max_abs_diff": 0.042407095432281494,
+ "rerun_ok": true,
+ "lp_ok": true,
+ "zero_rows_match_null_spans": true,
+ "n_null_span": 36,
+ "ok": true
+}

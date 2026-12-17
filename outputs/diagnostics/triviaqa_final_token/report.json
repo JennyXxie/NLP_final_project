@@ -1,0 +1,178 @@
+{
+ "dataset": "triviaqa",
+ "position": "final_token",
+ "mode": "train/val",
+ "n": 1281,
+ "n_errors": 355,
+ "check1_label_direction": {
+  "target_is_error": true,
+  "error_rate": 0.27712724434035907,
+  "auroc_below_0.5": false
+ },
+ "check2_positions": {
+  "responses_ending_in_eos": 1281,
+  "positions_on_eos": 0,
+  "ok": true,
+  "examples": [
+   {
+    "response": "\"Dirty Dancing\"",
+    "end_of_question": "]",
+    "final_token": "\"",
+    "last_answer_token": "ancing"
+   },
+   {
+    "response": "Proxima Centauri",
+    "end_of_question": "]",
+    "final_token": "i",
+    "last_answer_token": "i"
+   },
+   {
+    "response": "Shirley Bassey",
+    "end_of_question": "]",
+    "final_token": "y",
+    "last_answer_token": "y"
+   },
+   {
+    "response": "The Mayor of Casterbridge",
+    "end_of_question": "]",
+    "final_token": "bridge",
+    "last_answer_token": "bridge"
+   },
+   {
+    "response": "Muriel Spark",
+    "end_of_question": "]",
+    "final_token": "ark",
+    "last_answer_token": "ark"
+   }
+  ]
+ },
+ "check3_scaling": {
+  "raw_feature_std_min": 0.03933576732482448,
+  "raw_feature_std_max": 0.3164851461790827,
+  "raw_abs_max": 1.4267578125,
+  "auroc_scaled": 0.8281073446327684,
+  "auroc_unscaled": 0.8391242937853108,
+  "layer": 16
+ },
+ "check4_selected": {
+  "layer": 16,
+  "C": 0.0001,
+  "val_auroc": 0.8459745762711864
+ },
+ "c_sweep_at_selected_layer": [
+  {
+   "layer": 16,
+   "C": 0.0001,
+   "val_auroc": 0.8459745762711864,
+   "train_auroc": 0.9067508192741838
+  },
+  {
+   "layer": 16,
+   "C": 0.001,
+   "val_auroc": 0.8406073446327684,
+   "train_auroc": 0.9885180240320427
+  },
+  {
+   "layer": 16,
+   "C": 0.01,
+   "val_auroc": 0.8281073446327684,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 0.1,
+   "val_auroc": 0.8218220338983051,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 1.0,
+   "val_auroc": 0.815819209039548,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 10.0,
+   "val_auroc": 0.8056497175141244,
+   "train_auroc": 1.0
+  },
+  {
+   "layer": 16,
+   "C": 100.0,
+   "val_auroc": 0.786087570621469,
+   "train_auroc": 1.0
+  }
+ ],
+ "learning_curve": [
+  {
+   "n_train": 100,
+   "val_auroc_mean": 0.7821610169491525,
+   "val_auroc_std": 0.01284073098802434,
+   "train_auroc_mean": 0.9592085235920852
+  },
+  {
+   "n_train": 200,
+   "val_auroc_mean": 0.816638418079096,
+   "val_auroc_std": 0.00535320051198684,
+   "train_auroc_mean": 0.937163876204972
+  },
+  {
+   "n_train": 400,
+   "val_auroc_mean": 0.8311864406779661,
+   "val_auroc_std": 0.008472292535979822,
+   "train_auroc_mean": 0.9158304360307487
+  },
+  {
+   "n_train": 600,
+   "val_auroc_mean": 0.8342655367231637,
+   "val_auroc_std": 0.008085266893862983,
+   "train_auroc_mean": 0.9114418709942133
+  },
+  {
+   "n_train": 800,
+   "val_auroc_mean": 0.8419915254237289,
+   "val_auroc_std": 0.004038560188963969,
+   "train_auroc_mean": 0.908864241701451
+  },
+  {
+   "n_train": 1000,
+   "val_auroc_mean": 0.8457485875706215,
+   "val_auroc_std": 0.0006881880065016836,
+   "train_auroc_mean": 0.9071415131281182
+  }
+ ],
+ "overfit_tiny": {
+  "n": 20,
+  "C": 100.0,
+  "train_auroc": 1.0,
+  "train_acc": 1.0,
+  "ok": true
+ },
+ "shuffled_control": {
+  "C": 0.0001,
+  "repeats": 10,
+  "val_auroc_mean": 0.5379590395480226,
+  "val_auroc_std": 0.08945266208063134,
+  "val_aurocs": [
+   0.6777542372881354,
+   0.5215395480225988,
+   0.5684322033898305,
+   0.6481638418079096,
+   0.4915254237288136,
+   0.3831920903954802,
+   0.5999999999999999,
+   0.4222457627118645,
+   0.4901129943502825,
+   0.5766242937853107
+  ],
+  "ok": true
+ },
+ "probe_vs_logits": {
+  "probe": 0.8459745762711864,
+  "-lp_mean": 0.7643361581920904,
+  "-lp_min": 0.7574858757062147,
+  "logit_lr": 0.7467514124293785,
+  "probe+logit": 0.8531779661016948,
+  "n_heldout": 257
+ }
+}
