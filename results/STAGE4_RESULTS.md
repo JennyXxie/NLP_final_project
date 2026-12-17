@@ -30,11 +30,13 @@ Rows are the test sets; each probe was scored once after freezing. The log-prob 
 | popqa | 431 | — | 0.801 / 0.826 | 0.810 | 0.793 |
 | gsm8k | 464 | — | 0.599 / 0.636 | 0.690 | 0.648 |
 
-- In-domain (TriviaQA, NQ-open, WebQuestions test, 300 each before nulls): probes beat both log-prob baselines by 0.02–0.09.
-- PopQA (near transfer): probes match the baseline (mixed 0.80/0.83 vs 0.81).
-- GSM8K (far transfer, factual-QA probes on math): probes fall below −lp_mean (0.60/0.64 vs 0.69).
+With bootstrap 95% CIs and paired tests (`results/BOOTSTRAP.md`, 2,000 resamples, Kaggle `notebook7c9f2f43a4` v2):
+- **In-domain:** probes are above both log-prob baselines on all three test sets (+0.02 to +0.09), but the gain is significant only on **NQ-open** (same-source probe +0.087 vs −lp_mean, 95% CI [+0.020, +0.151], p = 0.003; +0.067 vs −lp_min, p = 0.016). On TriviaQA (+0.02 to +0.04) and WebQuestions (+0.05 to +0.07) the CIs include 0.
+- **Semantic entropy** as a detector: probes are above it in-domain (+0.00 to +0.08), none significant. SE needs 10 samples per question; the probe needs one forward pass.
+- **PopQA (near):** probes equal the baselines (differences −0.01 to +0.03, all p > 0.15).
+- **GSM8K (far):** the final-token mixed probe is significantly worse than −lp_mean (−0.092, p = 0.004), and probes are far worse than SE (0.795; −0.16 to −0.20, p = 0.001). Factual-QA probes do not transfer to math.
+- p-values are uncorrected for the number of comparisons.
 - SE-label probes score lower than correctness probes at predicting errors (see the csv), as expected since they were trained on a different target.
 
 ## Notes for the paper
 - SE probes fit their own two-bin SSE threshold on each training set (train records only); Stage 2's pooled threshold is 0.7475.
-- Bootstrap CIs and the remaining baselines are Stage 5 (Seongjun).
