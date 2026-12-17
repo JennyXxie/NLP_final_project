@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Stage 4 run 2 of 2 on Kaggle: freeze the run-1 probes, then score every test set ONCE.
-#     bash scripts/kaggle_freeze_score.sh /kaggle/input/<run-1 output>/NLP_final_project
+#     bash scripts/kaggle_freeze_score.sh [run-1 NLP_final_project folder; default: found under /kaggle/input]
 # Reads run 1's hidden states in place (read-only input, nothing large is copied) and copies its
 # probes, diagnostics and logs here, so this version's output holds everything except hidden states.
 set -euo pipefail
-R1=${1:?path to the run-1 NLP_final_project output folder}
+R1=${1:-}
+if [ -z "$R1" ]; then          # default: find the attached run-1 notebook output under /kaggle/input
+  f=$(find /kaggle/input -path '*outputs/probes/selection_log.csv' 2>/dev/null | head -n 1)
+  [ -n "$f" ] || { echo "no run-1 output with outputs/probes/selection_log.csv under /kaggle/input"; exit 1; }
+  R1=$(dirname "$(dirname "$(dirname "$f")")")
+fi
+echo "run-1 output: $R1"
 [ -f "$R1/outputs/probes/selection_log.csv" ] || { echo "no run-1 probes under $R1"; exit 1; }
 [ ! -f "$R1/outputs/probes/FROZEN.json" ] || { echo "run-1 probes are already frozen"; exit 1; }
 mkdir -p outputs logs
