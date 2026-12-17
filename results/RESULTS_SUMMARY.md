@@ -1,6 +1,6 @@
 # Results summary: generation → labeling → extraction → probes → bootstrap
 
-This document summarizes every experiment in the project's final pipeline, in the order it was run. Jenny ran all of these experiments on her Kaggle account and committed the results to this repository. Seongjun Park wrote the stage-2 labeling scripts, which Jenny adapted and ran on the full data. Natalie McKenzie generated the 900 in-domain test questions.
+This document summarizes every experiment in our final pipeline, in the order it was run.
 
 **Model.** Mistral-7B-Instruct-v0.2 (revision `63a8b081…`, float16) is both the model under study and the correctness judge. `microsoft/deberta-large-mnli` clusters sampled answers for semantic entropy.
 
@@ -10,29 +10,29 @@ This document summarizes every experiment in the project's final pipeline, in th
 
 ## 1. Generation
 
-Jenny generated answers for all 5,500 train, val and transfer-test questions on Kaggle (2× T4, 28,471 s ≈ 7.9 h, notebook `notebookc5574483c1`). Each question has one greedy answer (Hugging Face transformers, batch size 1) and 10 sampled answers (vLLM, temperature 1). Natalie generated the 900 in-domain test questions the same way.
+We generated answers for all 5,500 train, val and transfer-test questions on Kaggle (2× T4, 28,471 s ≈ 7.9 h, notebook `notebookc5574483c1`). Each question has one greedy answer (Hugging Face transformers, batch size 1) and 10 sampled answers (vLLM, temperature 1). The 900 in-domain test questions were generated the same way.
 
 | Set | Questions | Role |
 |---|---|---|
 | TriviaQA, NQ-open, WebQuestions | 1,200 train + 300 val each | probe training and selection |
-| TriviaQA, NQ-open, WebQuestions | 300 test each (Natalie) | in-domain test |
+| TriviaQA, NQ-open, WebQuestions | 300 test each | in-domain test |
 | PopQA | 500 | near-transfer test |
 | GSM8K | 500 | far-transfer test |
 
-- **Token caps (TA comment #4).** Jenny raised the caps from 48 to 256 tokens for factual questions and 1,024 for math. At the new caps 0–1 answers per factual file and 3 of 500 GSM8K answers were truncated.
+- **Token caps (TA comment #4).** We raised the caps from 48 to 256 tokens for factual questions and 1,024 for math. At the new caps 0–1 answers per factual file and 3 of 500 GSM8K answers were truncated.
 - **No leakage.** The 900 in-domain test questions share no IDs and no question text with train or val.
 - **Stop rule.** Generation stops only at end-of-sequence. The trailing `</s>` is kept in the files and dropped when they are read.
 
 ## 2. Labeling
 
-Jenny adapted Seongjun's labeling scripts to the full files: repository dataset names, the trailing `</s>`, the split format, and a batched vLLM backend for the judge. She ran them on Kaggle (2× T4) in two runs: 6,601 s for the 8 original files and 1,659 s for the 900 in-domain test questions (notebook `notebookb1d5465eff`, versions 1–2).
+The stage-2 labeling scripts were adapted to the full files (repository dataset names, the trailing `</s>`, the split format, and a batched vLLM backend for the judge) and run on Kaggle (2× T4) in two runs: 6,601 s for the 8 original files and 1,659 s for the 900 in-domain test questions (notebook `notebookb1d5465eff`, versions 1–2).
 
 - **Correctness.** Mistral first extracts the answer from the response, then judges it against the gold answers. GSM8K is judged by comparing the numeric answer.
 - **Semantic entropy (SE).** DeBERTa-large-MNLI clusters the 10 sampled answers; GSM8K samples are clustered by numeric value.
 - **High/low SE cut-off.** 0.7475, fitted by two-bin SSE on the 3 train files only.
 - **Smoke test.** Before the full run, the judge was rerun on the 50 pilot questions. It agreed with the pilot labels on 47 of 49 comparable questions (0.959). Both disagreements had the same extracted answer, likely float16 vs the pilot's 4-bit judge.
-- **GSM8K fixes.** Jenny fixed the answer parser, which missed answers like "The answer is $44.". She also made samples without a number form one shared no-answer cluster, the rule the factual path already used. Empty GSM8K labels fell from 161 to 36 (correctness) and from 380 to 0 (SE). Seongjun has been asked to review this change.
-- **Checks.** All 11 label files pass Seongjun's readiness audit with exit code 0, including token-level span checks.
+- **GSM8K fixes.** We fixed the answer parser, which missed answers like "The answer is $44.", and made samples without a number form one shared no-answer cluster, the rule the factual path already used. Empty GSM8K labels fell from 161 to 36 (correctness) and from 380 to 0 (SE).
+- **Checks.** All 11 label files pass the stage-2 readiness audit with exit code 0, including token-level span checks.
 
 | Set | n | Correct / wrong / no label | High SE / low SE / no label |
 |---|---|---|---|
@@ -52,17 +52,17 @@ Files: `outputs/labels/`, `outputs/labels/se_threshold.json`.
 
 ## 3. Hidden-state extraction
 
-Jenny extracted hidden states for all 11 sets on Kaggle (2× T4, 17 min, notebook `notebookb1d5465eff` v3). One forward pass over prompt + greedy answer saves 17 layers (0, 2, …, 32) at three positions: the end of the question, the final answer token (`</s>` excluded) and the last token of the extracted answer span.
+We extracted hidden states for all 11 sets on Kaggle (2× T4, 17 min, notebook `notebookb1d5465eff` v3). One forward pass over prompt + greedy answer saves 17 layers (0, 2, …, 32) at three positions: the end of the question, the final answer token (`</s>` excluded) and the last token of the extracted answer span.
 
 - **Gate checks.** 11 of 11 sets pass. Unbatched re-extraction matches, and the recomputed answer log-probabilities match the saved ones within tolerance. There were 0 failures, and no saved position lands on `</s>`.
 - **Storage.** The hidden states (2.5 GB) stay on Kaggle as the notebook output. Their check reports are in `outputs/hidden_states_reports/`.
 
 ## 4. Probes
 
-Jenny trained L2-regularized logistic-regression probes with her own full-batch L-BFGS loop (torch), with sklearn as the reference. Layer and C were chosen on val only; no test file was read until the probes were frozen.
+We trained L2-regularized logistic-regression probes with our own full-batch L-BFGS loop (torch), with sklearn as the reference. Layer and C were chosen on val only; no test file was read until the probes were frozen.
 
 - **Grid.** 72 probes: label (correctness, SE) × position variant (final token, last answer token, end of question, plus final token on all records) × training set (TriviaQA, NQ-open, WebQuestions, mixed, and 5 more random mixed draws to measure variance).
-- **Parity.** Jenny's trainer matches sklearn: |ΔAUROC| = 0.00007.
+- **Parity.** Our trainer matches sklearn: |ΔAUROC| = 0.00007.
 - **Selected layers.** Mostly 14–18, the middle of the network.
 
 **Training evidence (TA comment #1).** All numbers are val error AUROC, correctness probe, final token, from `outputs/diagnostics/`:
@@ -79,7 +79,7 @@ Jenny trained L2-regularized logistic-regression probes with her own full-batch 
 
 ## 5. Frozen test scores
 
-Jenny froze all 72 probes by SHA-256 hash and then scored every test set exactly once (Kaggle CPU, notebook `notebook7c9f2f43a4` v1). The table shows error AUROC for correctness probes on the records with an answer span. Baselines are computed on the same records.
+We froze all 72 probes by SHA-256 hash and then scored every test set exactly once (Kaggle CPU, notebook `notebook7c9f2f43a4` v1). The table shows error AUROC for correctness probes on the records with an answer span. Baselines are computed on the same records.
 
 | Test set | n (errors) | Same-source probe (final / last answer) | Mixed probe (final / last answer) | −lp_mean | −lp_min | Semantic entropy* |
 |---|---|---|---|---|---|---|
@@ -95,7 +95,7 @@ All 160 probe × test-set results, including the SE-label probes, are in `output
 
 ## 6. Bootstrap confidence intervals and paired tests
 
-Jenny computed percentile-bootstrap 95% confidence intervals and paired tests for every probe against each baseline. She used 2,000 resamples of the test records (seed 0), drawing the same resampled records for probe and baseline, with two-sided p-values. The run was on Kaggle CPU (notebook `notebook7c9f2f43a4` v2, 578 s) and reproduced byte-identically on a laptop.
+We computed percentile-bootstrap 95% confidence intervals and paired tests for every probe against each baseline, using 2,000 resamples of the test records (seed 0), drawing the same resampled records for probe and baseline, with two-sided p-values. The run was on Kaggle CPU (notebook `notebook7c9f2f43a4` v2, 578 s) and reproduced byte-identically on a laptop.
 
 | Test set | Probe | AUROC [95% CI] | Δ vs −lp_mean [95% CI], p | Δ vs SE [95% CI], p |
 |---|---|---|---|---|
